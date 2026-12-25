@@ -1,0 +1,1642 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>djay Pro 6.0 Complete MIDI Mapping Action Reference — 33revs</title>
+  <meta name="description" content="Complete searchable Target x Control Type MIDI mapping action reference captured directly from djay Pro 6.0 on macOS, including DJ synonyms, modifiers, and 6.0 feature notes.">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html">
+        <span class="led-dot" aria-hidden="true"></span>
+        <span>33revs</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="../index.html">Home</a>
+        <a href="./index.html" aria-current="page">MIDI Reference</a>
+        <a href="https://github.com/33revs">GitHub</a>
+        <a href="mailto:hello@33revs.com">Contact</a>
+      </nav>
+    </div>
+    <div class="strobe-rail" aria-hidden="true"></div>
+  </header>
+
+  <main>
+    <section class="page-header">
+      <div class="container">
+        <p class="breadcrumb"><a href="../index.html">33revs</a> / Community Reference</p>
+        <h1>djay Pro 6.0 &mdash; Complete MIDI Mapping Action Reference</h1>
+        <p class="lead">
+          Captured directly from <code>djay Pro 6.0</code> (macOS) <strong>MIDI Configuration</strong> dropdowns. Search using everyday DJ terms&mdash;spacing, slashes, and common synonyms are handled automatically.
+        </p>
+        <p class="fine-note">
+          <strong>Note on Targets &amp; Platforms:</strong> <code>Deck 1</code>&ndash;<code>Deck 4</code> and <code>Selected Deck</code> share the same Deck action set; <code>General</code>, <code>Music Library</code>, <code>Mixer</code>, <code>Sampler</code>, <code>Looper</code>, and <code>Microphone</code> are global targets. Core MIDI targets, actions, and modifiers are shared across macOS, Windows, and iOS/iPadOS (minor release timing may vary&mdash;let us know at <a href="mailto:hello@33revs.com?subject=djay%20Pro%20MIDI%20Reference%20Platform%20Note">hello@33revs.com</a> if you spot a platform difference).
+        </p>
+      </div>
+    </section>
+
+    <div class="toolbar" role="region" aria-label="Filter MIDI actions">
+      <div class="container">
+        <div class="search-row">
+          <input
+            type="search"
+            id="action-search"
+            class="search-input"
+            placeholder="Search actions or DJ terms (e.g. hot cue 1/9, echo, stems, scratch, start time)..."
+            aria-label="Search MIDI actions"
+            autocomplete="off"
+          >
+          <span class="search-status" id="search-status" aria-live="polite">Showing all 7 sections</span>
+          <button type="button" class="pill hidden" id="clear-btn">Clear</button>
+        </div>
+        <div class="pill-bar" role="group" aria-label="Filter by target">
+          <button type="button" class="pill active" data-filter="all">All</button>
+          <button type="button" class="pill" data-filter="options">Options &amp; Modifiers</button>
+          <button type="button" class="pill" data-filter="deck">Deck 1&ndash;4</button>
+          <button type="button" class="pill" data-filter="library">Music Library</button>
+          <button type="button" class="pill" data-filter="general">General</button>
+          <button type="button" class="pill" data-filter="mixer">Mixer</button>
+          <button type="button" class="pill" data-filter="sampler">Sampler / Looper / Mic</button>
+          <button type="button" class="pill" data-filter="releases">MIDI Release Notes</button>
+        </div>
+        <div class="filter-secondary">
+          <div class="type-filter-group" role="group" aria-label="Filter by control type">
+            <span class="filter-label">Type</span>
+            <button type="button" class="pill type-pill active" data-type-filter="all">All Types</button>
+            <button type="button" class="pill type-pill" data-type-filter="button">Button</button>
+            <button type="button" class="pill type-pill" data-type-filter="continuous">Rotary / Fader</button>
+          </div>
+          <button type="button" class="pill ghost" id="toggle-expand-btn">Expand All</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="ref-content">
+      <div class="container">
+        <div id="search-results" class="hidden" aria-live="polite"></div>
+        <div id="browse-sections">
+
+        <!-- Section 1: Options & Modifiers -->
+        <section class="ref-section" id="options" data-category="options">
+          <h2>1. Advanced Control Options &amp; Modifiers</h2>
+          <p class="section-note">Available across MIDI configuration rows in <code>djay Pro 6.0</code>. Across all targets, <code>Fader / Knob</code> and all three <code>Rotary</code> modes expose the exact same continuous action list.</p>
+
+          <div class="ref-subsection" data-control-type="meta" data-path="Options &amp; Modifiers">
+            <details class="action-accordion" open>
+              <summary>
+                <span class="acc-title-wrap"><span class="acc-chevron" aria-hidden="true">&#9656;</span>Control Types</span>
+                <span class="acc-meta"><span class="path-crumb hidden"></span><span class="acc-count"></span></span>
+              </summary>
+              <div class="acc-body">
+                <ul class="action-grid">
+                  <li class="action-row"><span class="action-name">Button</span></li>
+                  <li class="action-row"><span class="action-name">Rotary (Absolute)</span></li>
+                  <li class="action-row"><span class="action-name">Rotary (3Fh/41h)</span></li>
+                  <li class="action-row"><span class="action-name">Rotary (01h/7Fh)</span></li>
+                  <li class="action-row"><span class="action-name">Fader / Knob</span></li>
+                </ul>
+              </div>
+            </details>
+
+            <details class="action-accordion" open>
+              <summary>
+                <span class="acc-title-wrap"><span class="acc-chevron" aria-hidden="true">&#9656;</span>Options</span>
+                <span class="acc-meta"><span class="path-crumb hidden"></span><span class="acc-count"></span></span>
+              </summary>
+              <div class="acc-body">
+                <ul class="action-grid">
+                  <li class="action-row" data-search="default slider direction increase down tempo"><span class="action-name">Default / Slider direction</span><span class="action-meta"><span class="range-tag">e.g. Increase Down</span></span></li>
+                  <li class="action-row"><span class="action-name">Invert</span></li>
+                  <li class="action-row" data-search="soft takeover pickup"><span class="action-name">Pickup Mode</span></li>
+                  <li class="action-row" data-search="slow fast" data-related="scratch platter vinyl turntable jog sensitivity"><span class="action-name">Speed slider</span><span class="action-meta"><span class="range-tag">slow &harr; fast</span></span></li>
+                  <li class="action-row" data-search="smooth responsive" data-related="scratch platter vinyl turntable jog acceleration"><span class="action-name">Reaction slider</span><span class="action-meta"><span class="range-tag">smooth &harr; responsive</span></span></li>
+                </ul>
+              </div>
+            </details>
+
+            <details class="action-accordion" open>
+              <summary>
+                <span class="acc-title-wrap"><span class="acc-chevron" aria-hidden="true">&#9656;</span>Conditions (+ / Show Modifiers)</span>
+                <span class="acc-meta"><span class="path-crumb hidden"></span><span class="acc-count"></span></span>
+              </summary>
+              <div class="acc-body">
+                <ul class="action-grid">
+                  <li class="action-row" data-search="neural mix stems pad mode global condition"><span class="action-name">GlobalPadModeToReplaceWithNeuralMix == 0</span></li>
+                  <li class="action-row" data-search="shift play schedule playback global condition"><span class="action-name">GlobalReplaceShiftPlayWithSchedulePlayback == 0</span></li>
+                  <li class="action-row" data-search="modifier modifier1 modifier2 modifier3 modifier4 modifier5 modifier6 modifier7 modifier8 modifier9 shift condition 1 2 3 4 5 6 7 8 9"><span class="action-name">modifier1 == 0 &ndash; modifier9 == 0</span><span class="action-meta"><span class="range-tag">1 &ndash; 9</span></span></li>
+                </ul>
+              </div>
+            </details>
+
+            <details class="action-accordion" open>
+              <summary>
+                <span class="acc-title-wrap"><span class="acc-chevron" aria-hidden="true">&#9656;</span>MIDI Out</span>
+                <span class="acc-meta"><span class="path-crumb hidden"></span><span class="acc-count"></span></span>
+              </summary>
+              <div class="acc-body">
+                <ul class="action-grid">
+                  <li class="action-row" data-search="channel 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16"><span class="action-name">Channel</span><span class="action-meta"><span class="range-tag">1 &ndash; 16</span></span></li>
+                  <li class="action-row" data-search="message note cc control change"><span class="action-name">Message</span><span class="action-meta"><span class="range-tag">Note / CC</span></span></li>
+                  <li class="action-row" data-search="value disabled min max led"><span class="action-name">Value</span><span class="action-meta"><span class="range-tag">disabled / min / max</span></span></li>
+                  <li class="action-row" data-search="blend continuous led"><span class="action-name">Blend</span></li>
+                  <li class="action-row"><span class="action-name">Invert</span></li>
+                </ul>
+              </div>
+            </details>
+          </div>
+        </section>
+
+        <!-- Section 2: Deck 1-4 / Selected Deck -->
+        <section class="ref-section" id="deck" data-category="deck">
+          <h2>2. Target: <code>Deck 1&ndash;4</code> / <code>Selected Deck</code></h2>
+
+          <div class="ref-subsection" data-control-type="button" data-path="Deck 1–4 → Button">
+            <h3>2A. Button Actions</h3>
+
+            <details class="action-accordion" open>
+              <summary>
+                <span class="acc-title-wrap"><span class="acc-chevron" aria-hidden="true">&#9656;</span>General</span>
+                <span class="acc-meta"><span class="path-crumb hidden"></span><span class="acc-count"></span></span>
+              </summary>
+              <div class="acc-body">
+                <ul class="action-grid">
+                  <li class="action-row" data-search="play pause start stop"><span class="action-name">Play / Pause</span></li>
+                  <li class="action-row" data-search="pretrigger pre-trigger play pause schedule"><span class="action-name">Pre-Trigger Play / Pause</span></li>
+                  <li class="action-row" data-search="reverse backwards rev"><span class="action-name">Reverse</span></li>
+                </ul>
+              </div>
+            </details>
+
+            <details class="action-accordion" open>
+              <summary>
+                <span class="acc-title-wrap"><span class="acc-chevron" aria-hidden="true">&#9656;</span>Jog Wheels</span>
+                <span class="acc-meta"><span class="path-crumb hidden"></span><span class="acc-count"></span></span>
+              </summary>
+              <div class="acc-body">
+                <ul class="action-grid">
+                  <li class="action-row" data-search="jog wheel touch hold" data-related="scratch platter vinyl turntable wheel"><span class="action-name">Jog Wheel Touch</span></li>
+                  <li class="action-row" data-search="jog pitch bend nudge"><span class="action-name">Toggle Jog Pitch Bend Mode</span></li>
+                  <li class="action-row" data-search="jog seek mode scrub"><span class="action-name">Toggle Jog Seek Mode</span></li>
+                </ul>
+              </div>
+            </details>
+
+            <details class="action-accordion" open>
+              <summary>
+                <span class="acc-title-wrap"><span class="acc-chevron" aria-hidden="true">&#9656;</span>Tempo</span>
+                <span class="acc-meta"><span class="path-crumb hidden"></span><span class="acc-count"></span></span>
+              </summary>
+              <div class="acc-body">
+                <ul class="action-grid">
+                  <li class="action-row" data-search="beat sync"><span class="action-name">Sync</span></li>
+                  <li class="action-row" data-search="sync master leader"><span class="action-name">Set Sync Master</span></li>
+                  <li class="action-row" data-search="master tempo keylock key lock"><span class="action-name">Toggle Key Lock</span></li>
+                  <li class="action-row" data-search="pitch bend minus nudge slow"><span class="action-name">Pitch Bend -</span></li>
+                  <li class="action-row" data-search="pitch bend plus nudge fast"><span class="action-name">Pitch Bend +</span></li>
+                  <li class="action-row" data-search="tempo pitch bpm minus"><span class="action-name">Tempo -</span></li>
+                  <li class="action-row" data-search="tempo pitch bpm plus"><span class="action-name">Tempo +</span></li>
+                  <li class="action-row" data-search="tempo pitch bpm minus coarse"><span class="action-name">Tempo - (Coarse)</span></li>
+                  <li class="action-row" data-search="tempo pitch bpm plus coarse"><span class="action-name">Tempo + (Coarse)</span></li>
+                  <li class="action-row" data-search="reset tempo pitch zero 0%"><span class="action-name">Reset Tempo</span></li>
+                </ul>
+              </div>
+            </details>
+
+            <details class="action-accordion">
+              <summary>
+                <span class="acc-title-wrap"><span class="acc-chevron" aria-hidden="true">&#9656;</span>Key</span>
+                <span class="acc-meta"><span class="path-crumb hidden"></span><span class="acc-count"></span></span>
+              </summary>
+              <div class="acc-body">
+                <ul class="action-grid">
+                  <li class="action-row"><span class="action-name">Match Key</span></li>
+                  <li class="action-row"><span class="action-name">Toggle Key Shift</span></li>
+                  <li class="action-row"><span class="action-name">Key -</span></li>
+                  <li class="action-row"><span class="action-name">Key +</span></li>
+                  <li class="action-row"><span class="action-name">Key Select</span></li>
+                </ul>
+              </div>
+            </details>
+
+            <details class="action-accordion">
+              <summary>
+                <span class="acc-title-wrap"><span class="acc-chevron" aria-hidden="true">&#9656;</span>Playback Modes</span>
+                <span class="acc-meta"><span class="path-crumb hidden"></span><span class="acc-count"></span></span>
+              </summary>
+              <div class="acc-body">
+                <ul class="action-grid">
+                  <li class="action-row" data-search="slip mode"><span class="action-name">Toggle Slip Mode</span></li>
+                  <li class="action-row" data-search="quantize snap"><span class="action-name">Toggle Quantize</span></li>
+                  <li class="action-row" data-search="loop quantize snap"><span class="action-name">Toggle Loop Quantize</span></li>
+                </ul>
+              </div>
+            </details>
+
+            <details class="action-accordion">
+              <summary>
+                <span class="acc-title-wrap"><span class="acc-chevron" aria-hidden="true">&#9656;</span>Filter</span>
+                <span class="acc-meta"><span class="path-crumb hidden"></span><span class="acc-count"></span></span>
+              </summary>
+              <div class="acc-body">
+                <ul class="action-grid">
+                  <li class="action-row"><span class="action-name">Filter FX Select</span></li>
+                  <li class="action-row"><span class="action-name">Filter FX Select Previous</span></li>
+                  <li class="action-row"><span class="action-name">Filter FX Select Next</span></li>
+                  <li class="action-row"><span class="action-name">Reset Filter FX to Filter</span></li>
+                  <li class="action-row"><span class="action-name">Toggle Filter Enabled</span></li>
+                </ul>
+              </div>
+            </details>
+
+            <details class="action-accordion">
+              <summary>
+                <span class="acc-title-wrap"><span class="acc-chevron" aria-hidden="true">&#9656;</span>Sections / Phrase</span>
+                <span class="acc-meta"><span class="path-crumb hidden"></span><span class="acc-count"></span></span>
+              </summary>
+              <div class="acc-body">
+                <ul class="action-grid">
+                  <li class="action-row"><span class="action-name">Jump to Previous Section</span></li>
+                  <li class="action-row"><span class="action-name">Jump to Next Section</span></li>
+                  <li class="action-row"><span class="action-name">Phrase Sync</span></li>
+                  <li class="action-row"><span class="action-name">Phrase Nudge Backward</span></li>
+                  <li class="action-row"><span class="action-name">Phrase Nudge Forward</span></li>
+                </ul>
+              </div>
+            </details>
+
+            <details class="action-accordion">
+              <summary>
+                <span class="acc-title-wrap"><span class="acc-chevron" aria-hidden="true">&#9656;</span>Cue Points</span>
+                <span class="acc-meta"><span class="path-crumb hidden"></span><span class="acc-count"></span></span>
+              </summary>
+              <div class="acc-body">
+                <ul class="action-grid">
+                  <li class="action-row"><span class="action-name">CUE</span></li>
+                  <li class="action-row"><span class="action-name">Set Start CUE</span></li>
+                  <li class="action-row"><span class="action-name">Jump to Start CUE</span></li>
+                  <li class="action-row"><span class="action-name">Jump to Start CUE and Play</span></li>
+                  <li class="action-row"><span class="action-name">Jump to Start CUE and Pause</span></li>
+                  <li class="action-row" data-search="jump 0:00 beginning start"><span class="action-name">Jump to 0:00</span></li>
+                  <li class="action-row"><span class="action-name">Jump to 0:00 and Play</span></li>
+                  <li class="action-row"><span class="action-name">Jump to 0:00 and Pause</span></li>
+                  <li class="action-row" data-search="tracksense first section"><span class="action-name">Jump to First Section</span></li>
+                  <li class="action-row"><span class="action-name">Jump to First Section and Play</span></li>
+                  <li class="action-row"><span class="action-name">Jump to First Section and Pause</span></li>
+                  <li class="action-row" data-search="tracksense vocal start"><span class="action-name">Jump to Vocal Start</span></li>
+                  <li class="action-row"><span class="action-name">Jump to Vocal Start and Play</span></li>
+                  <li class="action-row"><span class="action-name">Jump to Vocal Start and Pause</span></li>
+                  <li class="action-row"><span class="action-name">Jump to Most Recent Cue Point</span></li>
+                  <li class="action-row"><span class="action-name">Jump to Most Recent Cue Point and Play</span></li>
+                  <li class="action-row"><span class="action-name">Jump to Most Recent Cue Point and Pause</span></li>
+                  <li class="action-row"><span class="action-name">Jump to Cue Point 1 and Play</span></li>
+                  <li class="action-row"><span class="action-name">Jump to Cue Point 1 and Pause</span></li>
+                  <li class="action-row"><span class="action-name">Set Automix Start Point</span></li>
+                  <li class="action-row"><span class="action-name">Set Automix End Point</span></li>
+                  <li class="action-row"><span class="action-name">Jump to Automix Start Point</span></li>
+                  <li class="action-row"><span class="action-name">Jump to Automix End Point</span></li>
+                  <li class="action-row"><span class="action-name">Clear All Cue Points</span></li>
+                  <li class="action-row"><span class="action-name">Start CUE Set/Jump</span></li>
+                  <li class="action-row"><span class="action-name">Cue Automix Start Point</span></li>
+                  <li class="action-row"><span class="action-name">Cue Automix End Point</span></li>
+                  <li class="action-row"><span class="action-name">Clear Start CUE</span></li>
+                  <li class="action-row"><span class="action-name">Clear Automix Start Point</span></li>
+                  <li class="action-row"><span class="action-name">Clear Automix End Point</span></li>
+                  <li class="action-row"><span class="action-name">Silent Cue</span></li>
+                  <li class="action-row"><span class="action-name">Gated Cue</span></li>
+                </ul>
+              </div>
+            </details>
+
+            <details class="action-accordion">
+              <summary>
+                <span class="acc-title-wrap"><span class="acc-chevron" aria-hidden="true">&#9656;</span>Cue Point Pads (1&ndash;8 / 9&ndash;16)</span>
+                <span class="acc-meta"><span class="path-crumb hidden"></span><span class="acc-count"></span></span>
+              </summary>
+              <div class="acc-body">
+                <ul class="action-grid">
+                  <li class="action-row" data-search="cue point range 1-8 1 2 3 4 5 6 7 8 hot cue hotcue"><span class="action-name">Cue Point Range</span><span class="action-meta"><span class="range-tag">1&ndash;8</span></span></li>
+                  <li class="action-row" data-search="cue point range 9-16 9 10 11 12 13 14 15 16 hot cue hotcue"><span class="action-name">Cue Point Range</span><span class="action-meta"><span class="range-tag">9&ndash;16</span></span></li>
+                  <li class="action-row" data-search="toggle cue point range bank page"><span class="action-name">Toggle Cue Point Range</span></li>
+                  <li class="action-row" data-search="magic cue points auto"><span class="action-name">Toggle Magic Cue Points</span></li>
+                  <li class="action-row" data-search="cue 1/9 2/10 3/11 4/12 5/13 6/14 7/15 8/16 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 secondary hot cue hotcue"><span class="action-name">Cue</span><span class="action-meta"><span class="range-tag">1/9 &ndash; 8/16</span><span class="range-tag">+ Secondary</span></span></li>
+                  <li class="action-row" data-search="pre-trigger pretrigger cue 1/9 2/10 3/11 4/12 5/13 6/14 7/15 8/16 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 hot cue hotcue"><span class="action-name">Pre-Trigger Cue</span><span class="action-meta"><span class="range-tag">1/9 &ndash; 8/16</span></span></li>
+                  <li class="action-row" data-search="delete remove clear cue 1/9 2/10 3/11 4/12 5/13 6/14 7/15 8/16 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 hot cue hotcue"><span class="action-name">Delete Cue</span><span class="action-meta"><span class="range-tag">1/9 &ndash; 8/16</span></span></li>
+                  <li class="action-row" data-search="pre-align prealign cue 1/9 2/10 3/11 4/12 5/13 6/14 7/15 8/16 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 hot cue hotcue"><span class="action-name">Pre-Align Cue</span><span class="action-meta"><span class="range-tag">1/9 &ndash; 8/16</span></span></li>
+                  <li class="action-row" data-search="activate loop cue 1/9 2/10 3/11 4/12 5/13 6/14 7/15 8/16 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 hot cue hotcue"><span class="action-name">Activate Loop of Cue</span><span class="action-meta"><span class="range-tag">1/9 &ndash; 8/16</span></span></li>
+                  <li class="action-row" data-search="jump cue point 1/9 2/10 3/11 4/12 5/13 6/14 7/15 8/16 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 hot cue hotcue"><span class="action-name">Jump to Cue Point</span><span class="action-meta"><span class="range-tag">1/9 &ndash; 8/16</span></span></li>
+                  <li class="action-row" data-search="set cue point 1/9 2/10 3/11 4/12 5/13 6/14 7/15 8/16 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 hot cue hotcue"><span class="action-name">Set Cue Point</span><span class="action-meta"><span class="range-tag">1/9 &ndash; 8/16</span></span></li>
+                </ul>
+              </div>
+            </details>
+
+            <details class="action-accordion">
+              <summary>
+                <span class="acc-title-wrap"><span class="acc-chevron" aria-hidden="true">&#9656;</span>Cue Point / Loop Pads (1&ndash;16)</span>
+                <span class="acc-meta"><span class="path-crumb hidden"></span><span class="acc-count"></span></span>
+              </summary>
+              <div class="acc-body">
+                <ul class="action-grid">
+                  <li class="action-row" data-search="cue 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 secondary hot cue hotcue"><span class="action-name">Cue</span><span class="action-meta"><span class="range-tag">1 &ndash; 16</span><span class="range-tag">+ Secondary</span></span></li>
+                  <li class="action-row" data-search="pre-trigger pretrigger cue 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 hot cue hotcue"><span class="action-name">Pre-Trigger Cue</span><span class="action-meta"><span class="range-tag">1 &ndash; 16</span></span></li>
+                  <li class="action-row" data-search="delete remove clear cue 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 hot cue hotcue"><span class="action-name">Delete Cue</span><span class="action-meta"><span class="range-tag">1 &ndash; 16</span></span></li>
+                  <li class="action-row" data-search="pre-align prealign cue 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 hot cue hotcue"><span class="action-name">Pre-Align Cue</span><span class="action-meta"><span class="range-tag">1 &ndash; 16</span></span></li>
+                  <li class="action-row" data-search="activate loop cue 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 hot cue hotcue"><span class="action-name">Activate Loop of Cue</span><span class="action-meta"><span class="range-tag">1 &ndash; 16</span></span></li>
+                  <li class="action-row" data-search="jump cue point 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 hot cue hotcue"><span class="action-name">Jump to Cue Point</span><span class="action-meta"><span class="range-tag">1 &ndash; 16</span></span></li>
+                  <li class="action-row" data-search="set cue point 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 hot cue hotcue"><span class="action-name">Set Cue Point</span><span class="action-meta"><span class="range-tag">1 &ndash; 16</span></span></li>
+                </ul>
+              </div>
+            </details>
+
+            <details class="action-accordion">
+              <summary>
+                <span class="acc-title-wrap"><span class="acc-chevron" aria-hidden="true">&#9656;</span>Looping &amp; Auto Loop Pads</span>
+                <span class="acc-meta"><span class="path-crumb hidden"></span><span class="acc-count"></span></span>
+              </summary>
+              <div class="acc-body">
+                <ul class="action-grid">
+                  <li class="action-row"><span class="action-name">Auto Loop</span></li>
+                  <li class="action-row"><span class="action-name">Auto Loop (Pre-Trigger)</span></li>
+                  <li class="action-row"><span class="action-name">Auto Loop (Phrase aligned)</span></li>
+                  <li class="action-row" data-search="loop half 1/2x"><span class="action-name">Loop Half</span></li>
+                  <li class="action-row" data-search="loop double 2x"><span class="action-name">Loop Double</span></li>
+                  <li class="action-row"><span class="action-name">Loop In / Half</span></li>
+                  <li class="action-row"><span class="action-name">Loop In / Move</span></li>
+                  <li class="action-row"><span class="action-name">Loop Out / Half</span></li>
+                  <li class="action-row"><span class="action-name">Loop Out / Double</span></li>
+                  <li class="action-row"><span class="action-name">Loop Out / Off</span></li>
+                  <li class="action-row"><span class="action-name">Loop Out / Move</span></li>
+                  <li class="action-row"><span class="action-name">Loop In/Out</span></li>
+                  <li class="action-row"><span class="action-name">Toggle Loop</span></li>
+                  <li class="action-row"><span class="action-name">Reloop</span></li>
+                  <li class="action-row"><span class="action-name">Reloop / Loop Off</span></li>
+                  <li class="action-row"><span class="action-name">Cancel Loop In</span></li>
+                  <li class="action-row"><span class="action-name">Toggle Activate Loops on Entry</span></li>
+                  <li class="action-row" data-search="saved loop activate 1 2 3 4 5 6 7 8"><span class="action-name">Saved Loop Activate</span><span class="action-meta"><span class="range-tag">1 &ndash; 8</span></span></li>
+                  <li class="action-row" data-search="saved loop reloop 1 2 3 4 5 6 7 8"><span class="action-name">Saved Loop Reloop</span><span class="action-meta"><span class="range-tag">1 &ndash; 8</span></span></li>
+                  <li class="action-row" data-search="clear saved loop 1 2 3 4 5 6 7 8"><span class="action-name">Clear Saved Loop</span><span class="action-meta"><span class="range-tag">1 &ndash; 8</span></span></li>
+                  <li class="action-row"><span class="action-name">Clear Saved Loops</span></li>
+                  <li class="action-row full-width" data-search="auto loop pad 1/32 1/16 1/8 1/4 1/2 1 2 4 8 16 32 64 128 section 1/3 3/4 3/2 3 5 6 7 9 12 pre-trigger phrase aligned">
+                    <div class="action-row-head">
+                      <span class="action-name">Auto Loop Pads</span>
+                      <span class="action-meta"><span class="range-tag">23 sizes</span><span class="range-tag">+ Pre-Trigger</span><span class="range-tag">+ Phrase</span></span>
+                    </div>
+                    <details class="size-drawer">
+                      <summary>&#9656; Show all 23 sizes</summary>
+                      <ul class="size-pills">
+                        <li>1/32</li><li>1/16</li><li>1/8</li><li>1/4</li><li>1/2</li><li>1</li><li>2</li><li>4</li><li>8</li><li>16</li><li>32</li><li>64</li><li>128</li><li>Section</li><li>1/3</li><li>3/4</li><li>3/2</li><li>3</li><li>5</li><li>6</li><li>7</li><li>9</li><li>12</li>
+                      </ul>
+                      <p class="drawer-note">Also available as <code>(Pre-Trigger)</code>, and <code>1..128</code> as <code>(Phrase aligned)</code>.</p>
+                    </details>
+                  </li>
+                  <li class="action-row full-width" data-search="loop roll pad 1/32 1/16 1/12 1/8 1/6 1/4 1/3 1/2 2/3 3/4 1 2 4 8 16 32 drums vocals stems">
+                    <div class="action-row-head">
+                      <span class="action-name">Loop Roll Pads</span>
+                      <span class="action-meta"><span class="range-tag">16 sizes</span><span class="range-tag">Drums 1/32&ndash;2</span><span class="range-tag">Vocals 1/32&ndash;2</span></span>
+                    </div>
+                    <details class="size-drawer">
+                      <summary>&#9656; Show all 16 sizes &amp; stem variants</summary>
+                      <ul class="size-pills">
+                        <li>1/32</li><li>1/16</li><li>1/12</li><li>1/8</li><li>1/6</li><li>1/4</li><li>1/3</li><li>1/2</li><li>2/3</li><li>3/4</li><li>1</li><li>2</li><li>4</li><li>8</li><li>16</li><li>32</li>
+                      </ul>
+                      <p class="drawer-note">Also includes <code>Drums 1/32..2</code> and <code>Vocals 1/32..2</code>.</p>
+                    </details>
+                  </li>
+                  <li class="action-row full-width" data-search="loop roll routing deck 4ch 3ch 2ch drums bass harmonic vocals melodic instrumental acapella tonal 1 2 3 4 stems">
+                    <div class="action-row-head">
+                      <span class="action-name">Loop Roll Routing</span>
+                      <span class="action-meta"><span class="range-tag">Deck &middot; 4ch &middot; 3ch &middot; 2ch &middot; 1&ndash;4</span></span>
+                    </div>
+                    <details class="size-drawer">
+                      <summary>&#9656; Show routing targets</summary>
+                      <ul class="size-pills">
+                        <li>Deck</li><li>4ch: Drums/Bass/Harmonic/Vocals</li><li>3ch: Drums/Harmonic / Bass/Vocals / Melodic</li><li>2ch: Instrumental / Drums / Acapella / Tonal</li><li>Instrumental</li><li>Acapella</li><li>(1)</li><li>(2)</li><li>(3)</li><li>(4)</li>
+                      </ul>
+                    </details>
+                  </li>
+                </ul>
+              </div>
+            </details>
+
+            <details class="action-accordion">
+              <summary>
+                <span class="acc-title-wrap"><span class="acc-chevron" aria-hidden="true">&#9656;</span>FX &amp; FX Routing</span>
+                <span class="acc-meta"><span class="path-crumb hidden"></span><span class="acc-count"></span></span>
+              </summary>
+              <div class="acc-body">
+                <ul class="action-grid">
+                  <li class="action-row" data-search="fx active on off" data-related="echo reverb delay flanger phaser filter gate bitcrusher sweep transition effect effects"><span class="action-name">FX Active</span></li>
+                  <li class="action-row" data-search="fx 1 2 3 enabled on off" data-related="echo reverb delay flanger phaser filter gate bitcrusher sweep transition effect effects"><span class="action-name">FX 1/2/3 Enabled</span><span class="action-meta"><span class="range-tag">1 &ndash; 3</span></span></li>
+                  <li class="action-row" data-search="fx 1 2 3 select choose" data-related="echo reverb delay flanger phaser filter gate bitcrusher sweep transition effect effects"><span class="action-name">FX 1/2/3 Select</span><span class="action-meta"><span class="range-tag">1 &ndash; 3</span></span></li>
+                  <li class="action-row" data-search="fx 1 2 3 select favorite"><span class="action-name">FX 1/2/3 Select Favorite</span><span class="action-meta"><span class="range-tag">1 &ndash; 3</span></span></li>
+                  <li class="action-row" data-search="fx 1 2 3 select previous"><span class="action-name">FX 1/2/3 Select Previous</span><span class="action-meta"><span class="range-tag">1 &ndash; 3</span></span></li>
+                  <li class="action-row" data-search="fx 1 2 3 select next"><span class="action-name">FX 1/2/3 Select Next</span><span class="action-meta"><span class="range-tag">1 &ndash; 3</span></span></li>
+                  <li class="action-row" data-search="fx 1 2 3 select previous favorite"><span class="action-name">FX 1/2/3 Select Previous Favorite</span><span class="action-meta"><span class="range-tag">1 &ndash; 3</span></span></li>
+                  <li class="action-row" data-search="fx 1 2 3 select next favorite"><span class="action-name">FX 1/2/3 Select Next Favorite</span><span class="action-meta"><span class="range-tag">1 &ndash; 3</span></span></li>
+                  <li class="action-row" data-search="fx 1 2 3 parameter minus" data-related="echo reverb delay flanger phaser filter gate bitcrusher sweep transition effect effects"><span class="action-name">FX 1/2/3 Parameter -</span><span class="action-meta"><span class="range-tag">1 &ndash; 3</span></span></li>
+                  <li class="action-row" data-search="fx 1 2 3 parameter plus" data-related="echo reverb delay flanger phaser filter gate bitcrusher sweep transition effect effects"><span class="action-name">FX 1/2/3 Parameter +</span><span class="action-meta"><span class="range-tag">1 &ndash; 3</span></span></li>
+                  <li class="action-row" data-search="fx 1 2 3 set default parameter"><span class="action-name">FX 1/2/3 Set Default Parameter</span><span class="action-meta"><span class="range-tag">1 &ndash; 3</span></span></li>
+                  <li class="action-row"><span class="action-name">Increase FX BPM</span></li>
+                  <li class="action-row"><span class="action-name">Decrease FX BPM</span></li>
+                  <li class="action-row"><span class="action-name">Tap FX BPM</span></li>
+                  <li class="action-row"><span class="action-name">Reset FX BPM</span></li>
+                  <li class="action-row" data-search="spinback back spin"><span class="action-name">Backspin</span></li>
+                  <li class="action-row"><span class="action-name">Forwardspin</span></li>
+                  <li class="action-row" data-search="bleep censor reverse"><span class="action-name">Censor</span></li>
+                  <li class="action-row" data-search="echo out transition fx"><span class="action-name">Echo Transition FX</span></li>
+                  <li class="action-row" data-search="brake stop transition fx"><span class="action-name">Brake Transition FX</span></li>
+                  <li class="action-row" data-search="instant fx 1 2 3 4 5 6 7 8"><span class="action-name">Instant FX</span><span class="action-meta"><span class="range-tag">1 &ndash; 8</span></span></li>
+                  <li class="action-row"><span class="action-name">Instant FX Toggle Mode</span></li>
+                  <li class="action-row"><span class="action-name">Toggle Main Instant FX 1</span></li>
+                  <li class="action-row"><span class="action-name">Toggle Main Instant FX 2</span></li>
+                  <li class="action-row full-width" data-search="fx 1 2 3 routing filter routing deck 4ch 3ch 2ch instrumental acapella 1 2 3 4 stems" data-related="echo reverb delay flanger phaser filter gate bitcrusher sweep transition effect effects">
+                    <div class="action-row-head">
+                      <span class="action-name">FX 1/2/3 Routing &amp; Filter Routing</span>
+                      <span class="action-meta"><span class="range-tag">Deck &middot; 4ch &middot; 3ch &middot; 2ch &middot; 1&ndash;4</span></span>
+                    </div>
+                    <details class="size-drawer">
+                      <summary>&#9656; Show routing targets</summary>
+                      <ul class="size-pills">
+                        <li>Deck</li><li>4ch</li><li>3ch</li><li>2ch</li><li>Instrumental</li><li>Acapella</li><li>(1)</li><li>(2)</li><li>(3)</li><li>(4)</li>
+                      </ul>
+                    </details>
+                  </li>
+                </ul>
+              </div>
+            </details>
+
+            <details class="action-accordion">
+              <summary>
+                <span class="acc-title-wrap"><span class="acc-chevron" aria-hidden="true">&#9656;</span>Neural Mix</span>
+                <span class="acc-meta"><span class="path-crumb hidden"></span><span class="acc-count"></span></span>
+              </summary>
+              <div class="acc-body">
+                <ul class="action-grid">
+                  <li class="action-row" data-search="stems instrumental"><span class="action-name">Neural Mix Instrumental</span></li>
+                  <li class="action-row" data-search="stems acapella vocals"><span class="action-name">Neural Mix Acapella</span></li>
+                  <li class="action-row" data-search="stems pre-trigger instrumental"><span class="action-name">Neural Mix Pre-Trigger Instrumental</span></li>
+                  <li class="action-row" data-search="stems pre-trigger acapella vocals"><span class="action-name">Neural Mix Pre-Trigger Acapella</span></li>
+                  <li class="action-row full-width" data-search="selected channels 4ch 3ch 2ch solo exclusive mute active pre-trigger drums bass harmonic vocals melodic instrumental acapella stems">
+                    <div class="action-row-head">
+                      <span class="action-name">Channel Solo / Mute / Active</span>
+                      <span class="action-meta"><span class="range-tag">Selected / 4ch / 3ch / 2ch</span><span class="range-tag">+ Pre-Trigger</span></span>
+                    </div>
+                    <p class="drawer-note">Includes <code>Solo</code>, <code>Solo Exclusive</code>, <code>Mute</code>, and <code>Active</code> (plus <code>Pre-Trigger</code> variants) across Selected Channels, 4ch, 3ch, and 2ch layouts.</p>
+                  </li>
+                  <li class="action-row" data-search="split acapella instruments harmonic drums other deck back deck stems"><span class="action-name">Split Stem to Other / Back Deck</span><span class="action-meta"><span class="range-tag">Acapella / Inst / Harm / Drums</span></span></li>
+                  <li class="action-row"><span class="action-name">Toggle Neural Mix - EQ</span></li>
+                  <li class="action-row" data-search="neural mix mute solo echo out stems"><span class="action-name">Toggle Neural Mix - Mute/Solo Echo Out</span></li>
+                </ul>
+              </div>
+            </details>
+
+            <details class="action-accordion">
+              <summary>
+                <span class="acc-title-wrap"><span class="acc-chevron" aria-hidden="true">&#9656;</span>Beat Jump</span>
+                <span class="acc-meta"><span class="path-crumb hidden"></span><span class="acc-count"></span></span>
+              </summary>
+              <div class="acc-body">
+                <ul class="action-grid">
+                  <li class="action-row"><span class="action-name">Beat Jump Size -</span></li>
+                  <li class="action-row"><span class="action-name">Beat Jump Size +</span></li>
+                  <li class="action-row"><span class="action-name">Beat Jump Backward</span></li>
+                  <li class="action-row"><span class="action-name">Beat Jump Forward</span></li>
+                  <li class="action-row full-width" data-search="beat jump 1/8 1/4 1/2 1 2 4 8 16 32 64 128 beats phrase loop size backward forward">
+                    <div class="action-row-head">
+                      <span class="action-name">Beat Jump Backward / Forward (by size)</span>
+                      <span class="action-meta"><span class="range-tag">13 sizes</span></span>
+                    </div>
+                    <details class="size-drawer">
+                      <summary>&#9656; Show all 13 sizes</summary>
+                      <ul class="size-pills">
+                        <li>1/8 Beat</li><li>1/4 Beat</li><li>1/2 Beat</li><li>1 Beat</li><li>2 Beats</li><li>4 Beats</li><li>8 Beats</li><li>16 Beats</li><li>32 Beats</li><li>64 Beats</li><li>128 Beats</li><li>Phrase</li><li>Loop Size</li>
+                      </ul>
+                    </details>
+                  </li>
+                  <li class="action-row full-width" data-search="beat jump size 1/8 1/4 1/2 1 2 4 8 16 32 64 128 beats phrase loop size">
+                    <div class="action-row-head">
+                      <span class="action-name">Beat Jump Size (direct select)</span>
+                      <span class="action-meta"><span class="range-tag">13 sizes</span></span>
+                    </div>
+                    <details class="size-drawer">
+                      <summary>&#9656; Show all 13 sizes</summary>
+                      <ul class="size-pills">
+                        <li>1/8 Beat</li><li>1/4 Beat</li><li>1/2 Beat</li><li>1 Beat</li><li>2 Beats</li><li>4 Beats</li><li>8 Beats</li><li>16 Beats</li><li>32 Beats</li><li>64 Beats</li><li>128 Beats</li><li>Phrase</li><li>Loop Size</li>
+                      </ul>
+                    </details>
+                  </li>
+                </ul>
+              </div>
+            </details>
+
+            <details class="action-accordion">
+              <summary>
+                <span class="acc-title-wrap"><span class="acc-chevron" aria-hidden="true">&#9656;</span>Pitch Play &amp; Slicer</span>
+                <span class="acc-meta"><span class="path-crumb hidden"></span><span class="acc-count"></span></span>
+              </summary>
+              <div class="acc-body">
+                <ul class="action-grid">
+                  <li class="action-row" data-search="pitch play 1 2 3 4 5 6 7 8"><span class="action-name">Pitch Play</span><span class="action-meta"><span class="range-tag">1 &ndash; 8</span></span></li>
+                  <li class="action-row" data-search="select pitch play cue point 1/9 2/10 3/11 4/12 5/13 6/14 7/15 8/16 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16"><span class="action-name">Select Pitch Play Cue Point</span><span class="action-meta"><span class="range-tag">1/9 &ndash; 8/16</span></span></li>
+                  <li class="action-row" data-search="select pitch play cue point 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16"><span class="action-name">Select Pitch Play Cue Point</span><span class="action-meta"><span class="range-tag">1 &ndash; 16</span></span></li>
+                  <li class="action-row"><span class="action-name">Pitch Play Range Up/Down</span></li>
+                  <li class="action-row"><span class="action-name">Pitch Glide Level +/-</span></li>
+                  <li class="action-row"><span class="action-name">Reset Pitch Glide Level</span></li>
+                  <li class="action-row"><span class="action-name">Slicer Loop Activate</span></li>
+                  <li class="action-row"><span class="action-name">Slicer Repeat Interval -/+</span></li>
+                  <li class="action-row" data-search="slice 1 2 3 4 5 6 7 8 slicer"><span class="action-name">Slice</span><span class="action-meta"><span class="range-tag">1 &ndash; 8</span></span></li>
+                </ul>
+              </div>
+            </details>
+
+            <details class="action-accordion">
+              <summary>
+                <span class="acc-title-wrap"><span class="acc-chevron" aria-hidden="true">&#9656;</span>Mixer Settings, Reset, DVS, BPM/Grid, Library &amp; Misc</span>
+                <span class="acc-meta"><span class="path-crumb hidden"></span><span class="acc-count"></span></span>
+              </summary>
+              <div class="acc-body">
+                <ul class="action-grid">
+                  <li class="action-row"><span class="action-name">Gain -/+</span></li>
+                  <li class="action-row" data-search="high mid low eq kill fine"><span class="action-name">High/Mid/Low EQ -/+</span><span class="action-meta"><span class="range-tag">+ Fine &middot; Kill</span></span></li>
+                  <li class="action-row" data-search="filter kill fine"><span class="action-name">Filter -/+</span><span class="action-meta"><span class="range-tag">+ Fine &middot; Kill</span></span></li>
+                  <li class="action-row"><span class="action-name">Reset Key</span></li>
+                  <li class="action-row"><span class="action-name">Reset Gain</span></li>
+                  <li class="action-row"><span class="action-name">Reset High/Mid/Low EQ</span></li>
+                  <li class="action-row"><span class="action-name">Reset Filter</span></li>
+                  <li class="action-row"><span class="action-name">Reset FX</span></li>
+                  <li class="action-row" data-search="reset neural mix stems"><span class="action-name">Reset Neural Mix</span></li>
+                  <li class="action-row" data-search="dvs toggle control mode"><span class="action-name">Toggle Control Mode</span></li>
+                  <li class="action-row" data-search="dvs control mode internal absolute relative wireless thru"><span class="action-name">Control Mode</span><span class="action-meta"><span class="range-tag">INT / ABS / REL / Wireless / Thru</span></span></li>
+                  <li class="action-row" data-search="tap bpm"><span class="action-name">BPM Tap</span></li>
+                  <li class="action-row"><span class="action-name">Shift Downbeat Left/Right</span></li>
+                  <li class="action-row"><span class="action-name">Shift Beat Grid Left/Right</span></li>
+                  <li class="action-row"><span class="action-name">Restore Analyzed BPM and Grid</span></li>
+                  <li class="action-row"><span class="action-name">Load Selected Track</span></li>
+                  <li class="action-row"><span class="action-name">Load Previous Track</span></li>
+                  <li class="action-row"><span class="action-name">Load Next Track</span></li>
+                  <li class="action-row"><span class="action-name">Instant Double</span></li>
+                  <li class="action-row"><span class="action-name">Eject</span></li>
+                  <li class="action-row" data-search="move track deck 1 2 3 4"><span class="action-name">Move Track to Deck</span><span class="action-meta"><span class="range-tag">1 &ndash; 4</span></span></li>
+                  <li class="action-row"><span class="action-name">Toggle Elapsed/Remaining Time</span></li>
+                  <li class="action-row"><span class="action-name">Record Sample</span></li>
+                </ul>
+              </div>
+            </details>
+          </div>
+
+          <div class="ref-subsection" data-control-type="continuous" data-path="Deck 1–4 → Rotary / Fader">
+            <h3>2B. Rotary (Absolute / 3Fh/41h / 01h/7Fh) &amp; Fader / Knob Actions</h3>
+
+            <details class="action-accordion">
+              <summary>
+                <span class="acc-title-wrap"><span class="acc-chevron" aria-hidden="true">&#9656;</span>Jog Wheels</span>
+                <span class="acc-meta"><span class="path-crumb hidden"></span><span class="acc-count"></span></span>
+              </summary>
+              <div class="acc-body">
+                <ul class="action-grid">
+                  <li class="action-row" data-search="jog wheel move" data-related="scratch platter vinyl turntable wheel"><span class="action-name">Jog Wheel Move</span></li>
+                  <li class="action-row" data-search="jog wheel move no touch detection" data-related="scratch platter vinyl turntable wheel"><span class="action-name">Jog Wheel Move (no touch detection)</span></li>
+                  <li class="action-row" data-search="jog seek scrub"><span class="action-name">Jog Seek</span></li>
+                  <li class="action-row" data-search="pitch bend nudge"><span class="action-name">Pitch Bend</span></li>
+                </ul>
+              </div>
+            </details>
+
+            <details class="action-accordion">
+              <summary>
+                <span class="acc-title-wrap"><span class="acc-chevron" aria-hidden="true">&#9656;</span>Turntable Controls</span>
+                <span class="acc-meta"><span class="path-crumb hidden"></span><span class="acc-count"></span></span>
+              </summary>
+              <div class="acc-body">
+                <ul class="action-grid">
+                  <li class="action-row"><span class="action-name">High EQ</span></li>
+                  <li class="action-row"><span class="action-name">Mid EQ</span></li>
+                  <li class="action-row"><span class="action-name">Low EQ</span></li>
+                  <li class="action-row"><span class="action-name">Gain</span></li>
+                  <li class="action-row" data-search="tempo pitch bpm speed fader slider"><span class="action-name">Tempo</span></li>
+                  <li class="action-row"><span class="action-name">Pan</span></li>
+                  <li class="action-row" data-search="scrub strip search seek"><span class="action-name">Scrub</span></li>
+                  <li class="action-row" data-search="scrub pre-trigger section tracksense"><span class="action-name">Scrub (Pre-Trigger Section)</span></li>
+                </ul>
+              </div>
+            </details>
+
+            <details class="action-accordion">
+              <summary>
+                <span class="acc-title-wrap"><span class="acc-chevron" aria-hidden="true">&#9656;</span>Filter</span>
+                <span class="acc-meta"><span class="path-crumb hidden"></span><span class="acc-count"></span></span>
+              </summary>
+              <div class="acc-body">
+                <ul class="action-grid">
+                  <li class="action-row"><span class="action-name">Filter</span></li>
+                  <li class="action-row"><span class="action-name">Filter FX Select (Rotary)</span></li>
+                </ul>
+              </div>
+            </details>
+
+            <details class="action-accordion">
+              <summary>
+                <span class="acc-title-wrap"><span class="acc-chevron" aria-hidden="true">&#9656;</span>Looping / Beat Jump</span>
+                <span class="acc-meta"><span class="path-crumb hidden"></span><span class="acc-count"></span></span>
+              </summary>
+              <div class="acc-body">
+                <ul class="action-grid">
+                  <li class="action-row"><span class="action-name">Loop Duration (Rotary)</span></li>
+                  <li class="action-row"><span class="action-name">Loop Move (Rotary)</span></li>
+                  <li class="action-row"><span class="action-name">Beat Jump Size (Rotary)</span></li>
+                  <li class="action-row"><span class="action-name">Beat Jump (Rotary)</span></li>
+                  <li class="action-row"><span class="action-name">Move Loop In Point (Rotary)</span></li>
+                  <li class="action-row"><span class="action-name">Move Loop Out Point (Rotary)</span></li>
+                </ul>
+              </div>
+            </details>
+
+            <details class="action-accordion">
+              <summary>
+                <span class="acc-title-wrap"><span class="acc-chevron" aria-hidden="true">&#9656;</span>Sections / Phrase</span>
+                <span class="acc-meta"><span class="path-crumb hidden"></span><span class="acc-count"></span></span>
+              </summary>
+              <div class="acc-body">
+                <ul class="action-grid">
+                  <li class="action-row"><span class="action-name">Jump to Section (Rotary)</span></li>
+                  <li class="action-row"><span class="action-name">Phrase Nudge (Rotary)</span></li>
+                </ul>
+              </div>
+            </details>
+
+            <details class="action-accordion">
+              <summary>
+                <span class="acc-title-wrap"><span class="acc-chevron" aria-hidden="true">&#9656;</span>Effects</span>
+                <span class="acc-meta"><span class="path-crumb hidden"></span><span class="acc-count"></span></span>
+              </summary>
+              <div class="acc-body">
+                <ul class="action-grid">
+                  <li class="action-row" data-search="fx 1 2 3 select" data-related="echo reverb delay flanger phaser filter gate bitcrusher sweep transition effect effects"><span class="action-name">FX 1/2/3 Select</span><span class="action-meta"><span class="range-tag">1 &ndash; 3</span></span></li>
+                  <li class="action-row" data-search="fx 1 2 3 parameter knob" data-related="echo reverb delay flanger phaser filter gate bitcrusher sweep transition effect effects"><span class="action-name">FX 1/2/3 Parameter</span><span class="action-meta"><span class="range-tag">1 &ndash; 3</span></span></li>
+                  <li class="action-row" data-search="fx 1 2 3 wet dry mix amount" data-related="echo reverb delay flanger phaser filter gate bitcrusher sweep transition effect effects"><span class="action-name">FX 1/2/3 Wet/Dry</span><span class="action-meta"><span class="range-tag">1 &ndash; 3</span></span></li>
+                  <li class="action-row" data-related="echo reverb delay flanger phaser filter gate bitcrusher sweep transition effect effects"><span class="action-name">FX BPM</span></li>
+                  <li class="action-row"><span class="action-name">Key</span></li>
+                </ul>
+              </div>
+            </details>
+
+            <details class="action-accordion">
+              <summary>
+                <span class="acc-title-wrap"><span class="acc-chevron" aria-hidden="true">&#9656;</span>Pitch Play</span>
+                <span class="acc-meta"><span class="path-crumb hidden"></span><span class="acc-count"></span></span>
+              </summary>
+              <div class="acc-body">
+                <ul class="action-grid">
+                  <li class="action-row"><span class="action-name">Pitch Glide Level</span></li>
+                </ul>
+              </div>
+            </details>
+
+            <details class="action-accordion">
+              <summary>
+                <span class="acc-title-wrap"><span class="acc-chevron" aria-hidden="true">&#9656;</span>Neural Mix</span>
+                <span class="acc-meta"><span class="path-crumb hidden"></span><span class="acc-count"></span></span>
+              </summary>
+              <div class="acc-body">
+                <ul class="action-grid">
+                  <li class="action-row" data-search="neural mix filter instrumental acapella stems"><span class="action-name">Neural Mix Filter</span><span class="action-meta"><span class="range-tag">Inst / Acapella</span></span></li>
+                  <li class="action-row" data-search="neural mix volume 1 2 3 4 stems"><span class="action-name">Neural Mix Volume</span><span class="action-meta"><span class="range-tag">1 &ndash; 4</span></span></li>
+                  <li class="action-row" data-search="neural mix eq 1 2 3 4 stems"><span class="action-name">Neural Mix EQ</span><span class="action-meta"><span class="range-tag">1 &ndash; 4</span></span></li>
+                  <li class="action-row" data-search="4ch 3ch 2ch volume eq drums bass harmonic vocals melodic instrumental acapella stems"><span class="action-name">4ch / 3ch / 2ch Volume &amp; EQ</span></li>
+                </ul>
+              </div>
+            </details>
+
+            <details class="action-accordion">
+              <summary>
+                <span class="acc-title-wrap"><span class="acc-chevron" aria-hidden="true">&#9656;</span>Library</span>
+                <span class="acc-meta"><span class="path-crumb hidden"></span><span class="acc-count"></span></span>
+              </summary>
+              <div class="acc-body">
+                <ul class="action-grid">
+                  <li class="action-row" data-search="browse scroll tracks crates"><span class="action-name">Move Library Selection (Rotary)</span></li>
+                  <li class="action-row"><span class="action-name">Move Library Tab (Rotary)</span></li>
+                  <li class="action-row"><span class="action-name">Select Library Source (Rotary)</span></li>
+                </ul>
+              </div>
+            </details>
+          </div>
+        </section>
+
+        <!-- Section 3: Music Library -->
+        <section class="ref-section" id="library" data-category="library">
+          <h2>3. Target: <code>Music Library</code></h2>
+
+          <div class="ref-subsection" data-control-type="button" data-path="Music Library → Button">
+            <h3>3A. Button Actions</h3>
+
+            <details class="action-accordion" open>
+              <summary>
+                <span class="acc-title-wrap"><span class="acc-chevron" aria-hidden="true">&#9656;</span>Song Loading</span>
+                <span class="acc-meta"><span class="path-crumb hidden"></span><span class="acc-count"></span></span>
+              </summary>
+              <div class="acc-body">
+                <ul class="action-grid">
+                  <li class="action-row"><span class="action-name">Load Selected Track</span></li>
+                  <li class="action-row" data-search="load track deck 1 2 3 4"><span class="action-name">Load Track on Deck</span><span class="action-meta"><span class="range-tag">1 &ndash; 4</span></span></li>
+                  <li class="action-row"><span class="action-name">Preview Selected Track</span></li>
+                  <li class="action-row"><span class="action-name">Skip Forward Preview</span></li>
+                  <li class="action-row"><span class="action-name">Skip Backward Preview</span></li>
+                  <li class="action-row"><span class="action-name">Skip to Next Section in Preview</span></li>
+                  <li class="action-row"><span class="action-name">Skip to Previous Section in Preview</span></li>
+                </ul>
+              </div>
+            </details>
+
+            <details class="action-accordion" open>
+              <summary>
+                <span class="acc-title-wrap"><span class="acc-chevron" aria-hidden="true">&#9656;</span>Library Navigation, Layout, Playlists &amp; Queue</span>
+                <span class="acc-meta"><span class="path-crumb hidden"></span><span class="acc-count"></span></span>
+              </summary>
+              <div class="acc-body">
+                <ul class="action-grid">
+                  <li class="action-row"><span class="action-name">Select Previous Track</span></li>
+                  <li class="action-row"><span class="action-name">Select Next Track</span></li>
+                  <li class="action-row"><span class="action-name">Switch Back</span></li>
+                  <li class="action-row"><span class="action-name">Select</span></li>
+                  <li class="action-row"><span class="action-name">Switch Library Table</span></li>
+                  <li class="action-row"><span class="action-name">Select Previous Tab</span></li>
+                  <li class="action-row"><span class="action-name">Select Next Tab</span></li>
+                  <li class="action-row"><span class="action-name">Select Previous Source</span></li>
+                  <li class="action-row"><span class="action-name">Select Next Source</span></li>
+                  <li class="action-row"><span class="action-name">Focus Playlists</span></li>
+                  <li class="action-row"><span class="action-name">Focus Tracks</span></li>
+                  <li class="action-row"><span class="action-name">Toggle Library Panel</span></li>
+                  <li class="action-row"><span class="action-name">Locate Track</span></li>
+                  <li class="action-row"><span class="action-name">Search</span></li>
+                  <li class="action-row"><span class="action-name">Search Playlists</span></li>
+                  <li class="action-row"><span class="action-name">Toggle Library Expanded</span></li>
+                  <li class="action-row"><span class="action-name">Toggle Split Library</span></li>
+                  <li class="action-row"><span class="action-name">New Playlist</span></li>
+                  <li class="action-row"><span class="action-name">New Smart Playlist</span></li>
+                  <li class="action-row"><span class="action-name">New Playlist Folder</span></li>
+                  <li class="action-row"><span class="action-name">Refresh Library</span></li>
+                  <li class="action-row"><span class="action-name">Add/Remove Selected Tracks</span></li>
+                  <li class="action-row"><span class="action-name">Add Selected Tracks to Queue</span></li>
+                  <li class="action-row"><span class="action-name">Remove Selected Tracks from Queue</span></li>
+                </ul>
+              </div>
+            </details>
+          </div>
+
+          <div class="ref-subsection" data-control-type="continuous" data-path="Music Library → Rotary / Fader">
+            <h3>3B. Fader / Knob &amp; Rotary Actions</h3>
+            <details class="action-accordion" open>
+              <summary>
+                <span class="acc-title-wrap"><span class="acc-chevron" aria-hidden="true">&#9656;</span>Library Browsing &amp; Preview</span>
+                <span class="acc-meta"><span class="path-crumb hidden"></span><span class="acc-count"></span></span>
+              </summary>
+              <div class="acc-body">
+                <ul class="action-grid">
+                  <li class="action-row" data-search="browse scroll tracks crates"><span class="action-name">Move Library Selection (Rotary)</span></li>
+                  <li class="action-row" data-search="browse scroll tracks crates"><span class="action-name">Move Library Selection (Slider)</span></li>
+                  <li class="action-row"><span class="action-name">Move Library Tab (Rotary)</span></li>
+                  <li class="action-row"><span class="action-name">Select Library Source (Rotary)</span></li>
+                  <li class="action-row"><span class="action-name">Move Sections in Preview (Rotary)</span></li>
+                  <li class="action-row"><span class="action-name">Skip in Preview (Rotary)</span></li>
+                </ul>
+              </div>
+            </details>
+          </div>
+        </section>
+
+        <!-- Section 4: General -->
+        <section class="ref-section" id="general" data-category="general">
+          <h2>4. Target: <code>General</code></h2>
+
+          <div class="ref-subsection" data-control-type="button" data-path="General → Button">
+            <h3>4A. Button Actions</h3>
+
+            <details class="action-accordion" open>
+              <summary>
+                <span class="acc-title-wrap"><span class="acc-chevron" aria-hidden="true">&#9656;</span>General, Tempo Range, Recording &amp; Undo</span>
+                <span class="acc-meta"><span class="path-crumb hidden"></span><span class="acc-count"></span></span>
+              </summary>
+              <div class="acc-body">
+                <ul class="action-grid">
+                  <li class="action-row"><span class="action-name">Play / Pause</span></li>
+                  <li class="action-row"><span class="action-name">Toggle Automix</span></li>
+                  <li class="action-row"><span class="action-name">Toggle Waveform Zoomed</span></li>
+                  <li class="action-row"><span class="action-name">Increase/Decrease Waveform Zoom Factor</span></li>
+                  <li class="action-row" data-search="pitch range tempo slider"><span class="action-name">Switch Tempo Slider Range</span></li>
+                  <li class="action-row" data-search="pitch range tempo slider"><span class="action-name">Increase Tempo Slider Range</span></li>
+                  <li class="action-row" data-search="pitch range tempo slider"><span class="action-name">Decrease Tempo Slider Range</span></li>
+                  <li class="action-row"><span class="action-name">Toggle Recording</span></li>
+                  <li class="action-row" data-search="stop recording load deck 1 2 3 4"><span class="action-name">Stop Recording and Load on Deck</span><span class="action-meta"><span class="range-tag">1 &ndash; 4</span></span></li>
+                  <li class="action-row"><span class="action-name">Undo</span></li>
+                  <li class="action-row"><span class="action-name">Redo</span></li>
+                </ul>
+              </div>
+            </details>
+
+            <details class="action-accordion" open>
+              <summary>
+                <span class="acc-title-wrap"><span class="acc-chevron" aria-hidden="true">&#9656;</span>View, View Modes, Jog Modes, Quantize, Deck Select &amp; Modifiers</span>
+                <span class="acc-meta"><span class="path-crumb hidden"></span><span class="acc-count"></span></span>
+              </summary>
+              <div class="acc-body">
+                <ul class="action-grid">
+                  <li class="action-row"><span class="action-name">Toggle Tools Bar</span></li>
+                  <li class="action-row" data-search="neural mix stems bar"><span class="action-name">Toggle Neural Mix Bar</span></li>
+                  <li class="action-row" data-search="fx effects bar"><span class="action-name">Toggle FX Bar</span></li>
+                  <li class="action-row"><span class="action-name">Toggle Tools</span></li>
+                  <li class="action-row"><span class="action-name">Toggle Waveforms</span></li>
+                  <li class="action-row"><span class="action-name">Toggle Phrase Meter</span></li>
+                  <li class="action-row"><span class="action-name">Next/Previous View Mode</span></li>
+                  <li class="action-row"><span class="action-name">Select Two Decks / Classic</span></li>
+                  <li class="action-row"><span class="action-name">Select Two Decks / Pro</span></li>
+                  <li class="action-row"><span class="action-name">Select One Deck</span></li>
+                  <li class="action-row"><span class="action-name">Select Automix</span></li>
+                  <li class="action-row"><span class="action-name">Select Four Decks</span></li>
+                  <li class="action-row"><span class="action-name">Select Video</span></li>
+                  <li class="action-row"><span class="action-name">Select Starter</span></li>
+                  <li class="action-row"><span class="action-name">View Mode Select</span></li>
+                  <li class="action-row"><span class="action-name">Jog Seek Mode</span></li>
+                  <li class="action-row"><span class="action-name">Toggle Jog Seek Mode</span></li>
+                  <li class="action-row"><span class="action-name">Jog Pitch Bend Mode</span></li>
+                  <li class="action-row"><span class="action-name">Toggle Jog Pitch Bend Mode</span></li>
+                  <li class="action-row"><span class="action-name">Quantize</span></li>
+                  <li class="action-row"><span class="action-name">Toggle Quantize</span></li>
+                  <li class="action-row"><span class="action-name">Toggle Loop Quantize</span></li>
+                  <li class="action-row" data-search="select deck 1 2 3 4"><span class="action-name">Select Deck</span><span class="action-meta"><span class="range-tag">1 &ndash; 4</span></span></li>
+                  <li class="action-row"><span class="action-name">Toggle Selected Deck</span></li>
+                  <li class="action-row" data-search="shift modifier"><span class="action-name">Set Modifier</span></li>
+                  <li class="action-row" data-search="shift modifier hold toggle"><span class="action-name">Set Modifier (Hold/Toggle)</span></li>
+                  <li class="action-row" data-search="shift key controller"><span class="action-name">Controller Shift Key</span></li>
+                </ul>
+              </div>
+            </details>
+          </div>
+
+          <div class="ref-subsection" data-control-type="continuous" data-path="General → Rotary / Fader">
+            <h3>4B. Fader / Knob &amp; Rotary Actions</h3>
+            <details class="action-accordion" open>
+              <summary>
+                <span class="acc-title-wrap"><span class="acc-chevron" aria-hidden="true">&#9656;</span>Global Delays &amp; Waveform Zoom</span>
+                <span class="acc-meta"><span class="path-crumb hidden"></span><span class="acc-count"></span></span>
+              </summary>
+              <div class="acc-body">
+                <ul class="action-grid">
+                  <li class="action-row" data-search="start time delay ramp application.startdelay" data-related="brake start time stop time turntable ramp wind down"><span class="action-name">Start Delay</span><span class="action-meta"><span class="range-tag">application.startDelay</span></span></li>
+                  <li class="action-row" data-search="stop time delay brake ramp application.stopdelay" data-related="brake start time stop time turntable ramp wind down"><span class="action-name">Stop Delay</span><span class="action-meta"><span class="range-tag">application.stopDelay</span></span></li>
+                  <li class="action-row" data-search="start time stop time delay brake" data-related="brake start time stop time turntable ramp wind down"><span class="action-name">Start/Stop Delay</span></li>
+                  <li class="action-row"><span class="action-name">Waveform Zoom</span></li>
+                </ul>
+              </div>
+            </details>
+          </div>
+        </section>
+
+        <!-- Section 5: Mixer -->
+        <section class="ref-section" id="mixer" data-category="mixer">
+          <h2>5. Target: <code>Mixer</code></h2>
+
+          <div class="ref-subsection" data-control-type="button" data-path="Mixer → Button">
+            <h3>5A. Button Actions</h3>
+
+            <details class="action-accordion">
+              <summary>
+                <span class="acc-title-wrap"><span class="acc-chevron" aria-hidden="true">&#9656;</span>Crossfader &amp; Transitions</span>
+                <span class="acc-meta"><span class="path-crumb hidden"></span><span class="acc-count"></span></span>
+              </summary>
+              <div class="acc-body">
+                <ul class="action-grid">
+                  <li class="action-row"><span class="action-name">Transition to Left</span></li>
+                  <li class="action-row"><span class="action-name">Transition to Right</span></li>
+                  <li class="action-row"><span class="action-name">Transition to Middle</span></li>
+                  <li class="action-row"><span class="action-name">Transition to Inactive Deck</span></li>
+                  <li class="action-row"><span class="action-name">Crossfade to Left/Right/Middle</span></li>
+                  <li class="action-row"><span class="action-name">Crossfade to Left/Right (Stepwise)</span></li>
+                  <li class="action-row"><span class="action-name">Cut Crossfader</span></li>
+                  <li class="action-row"><span class="action-name">Toggle Crossfader Cutting Mode</span></li>
+                  <li class="action-row" data-search="reverse crossfader hamster"><span class="action-name">Toggle Hamster Switch</span></li>
+                  <li class="action-row"><span class="action-name">Transition Now</span></li>
+                  <li class="action-row"><span class="action-name">Transition Duration -/+</span></li>
+                  <li class="action-row" data-search="echo brake reverse standard transition"><span class="action-name">Set Standard/Echo/Brake/Reverse Transition</span></li>
+                  <li class="action-row"><span class="action-name">Previous/Next Video Transition</span></li>
+                </ul>
+              </div>
+            </details>
+
+            <details class="action-accordion">
+              <summary>
+                <span class="acc-title-wrap"><span class="acc-chevron" aria-hidden="true">&#9656;</span>Crossfader FX &amp; Filter FX</span>
+                <span class="acc-meta"><span class="path-crumb hidden"></span><span class="acc-count"></span></span>
+              </summary>
+              <div class="acc-body">
+                <ul class="action-grid">
+                  <li class="action-row" data-related="echo reverb delay filter transition effect effects"><span class="action-name">Crossfader FX Toggle</span></li>
+                  <li class="action-row"><span class="action-name">Crossfader FX Select Previous/Next</span></li>
+                  <li class="action-row" data-related="echo reverb delay filter transition effect effects"><span class="action-name">Crossfader FX Select</span></li>
+                  <li class="action-row" data-related="echo reverb delay filter transition effect effects"><span class="action-name">Crossfader FX Select and Toggle</span></li>
+                  <li class="action-row"><span class="action-name">Toggle Tempo Blend</span></li>
+                  <li class="action-row"><span class="action-name">Toggle Auto-Play</span></li>
+                  <li class="action-row"><span class="action-name">Filter FX Select</span></li>
+                  <li class="action-row"><span class="action-name">Filter FX Select Previous/Next</span></li>
+                  <li class="action-row"><span class="action-name">Reset to Filter FX Filter</span></li>
+                  <li class="action-row"><span class="action-name">Toggle Filter Enabled</span></li>
+                </ul>
+              </div>
+            </details>
+
+            <details class="action-accordion">
+              <summary>
+                <span class="acc-title-wrap"><span class="acc-chevron" aria-hidden="true">&#9656;</span>Line Fader, Video Crossfader, Master/Booth &amp; Neural Mix</span>
+                <span class="acc-meta"><span class="path-crumb hidden"></span><span class="acc-count"></span></span>
+              </summary>
+              <div class="acc-body">
+                <ul class="action-grid">
+                  <li class="action-row"><span class="action-name">Video Transition to Left/Right</span></li>
+                  <li class="action-row"><span class="action-name">Cut Video Crossfader</span></li>
+                  <li class="action-row"><span class="action-name">Toggle Split Audio/Video Crossfader</span></li>
+                  <li class="action-row"><span class="action-name">Cut Active Deck</span></li>
+                  <li class="action-row" data-search="deck 1 2 3 4 line volume channel fader upfader"><span class="action-name">Line Volume -/+</span><span class="action-meta"><span class="range-tag">Deck 1 &ndash; 4</span></span></li>
+                  <li class="action-row" data-search="deck 1 2 3 4 kill line volume channel fader"><span class="action-name">Kill Line Volume</span><span class="action-meta"><span class="range-tag">Deck 1 &ndash; 4</span></span></li>
+                  <li class="action-row" data-search="neural mix mute solo echo out stems"><span class="action-name">Toggle Neural Mix - Mute/Solo Echo Out</span></li>
+                  <li class="action-row"><span class="action-name">Main Volume -/+</span></li>
+                  <li class="action-row"><span class="action-name">Booth Volume -/+</span></li>
+                </ul>
+              </div>
+            </details>
+
+            <details class="action-accordion">
+              <summary>
+                <span class="acc-title-wrap"><span class="acc-chevron" aria-hidden="true">&#9656;</span>Pre-Cueing &amp; Crossfade Assignment</span>
+                <span class="acc-meta"><span class="path-crumb hidden"></span><span class="acc-count"></span></span>
+              </summary>
+              <div class="acc-body">
+                <ul class="action-grid">
+                  <li class="action-row" data-search="deck 1 2 3 4 monitor active headphones pfl cue"><span class="action-name">Monitor Active</span><span class="action-meta"><span class="range-tag">Deck 1 &ndash; 4</span></span></li>
+                  <li class="action-row" data-search="headphones monitor volume"><span class="action-name">Monitor Volume -/+</span></li>
+                  <li class="action-row" data-search="headphones mute monitor"><span class="action-name">Mute/Unmute Monitor</span></li>
+                  <li class="action-row" data-search="headphones split cue"><span class="action-name">Monitor Split Cue</span></li>
+                  <li class="action-row" data-search="headphones monitor cue"><span class="action-name">Monitor Cue</span></li>
+                  <li class="action-row" data-search="headphones monitor cue mix"><span class="action-name">Monitor Cue/Mix</span></li>
+                  <li class="action-row" data-search="headphones monitor mix"><span class="action-name">Monitor Mix</span></li>
+                  <li class="action-row" data-search="deck 1 2 3 4 assign left right through crossfade"><span class="action-name">Assign Left/Right/Through</span><span class="action-meta"><span class="range-tag">Deck 1 &ndash; 4</span></span></li>
+                  <li class="action-row" data-search="external mixer channel 1 2 3 4 5 6 assign left right through"><span class="action-name">External Ch Assign Left/Right/Through</span><span class="action-meta"><span class="range-tag">Ch 1 &ndash; 6</span></span></li>
+                </ul>
+              </div>
+            </details>
+          </div>
+
+          <div class="ref-subsection" data-control-type="continuous" data-path="Mixer → Rotary / Fader">
+            <h3>5B. Fader / Knob &amp; Rotary Actions</h3>
+
+            <details class="action-accordion">
+              <summary>
+                <span class="acc-title-wrap"><span class="acc-chevron" aria-hidden="true">&#9656;</span>Mixer Controls, Crossfader FX, Filter FX &amp; Assignments</span>
+                <span class="acc-meta"><span class="path-crumb hidden"></span><span class="acc-count"></span></span>
+              </summary>
+              <div class="acc-body">
+                <ul class="action-grid">
+                  <li class="action-row" data-search="xfader crossfade"><span class="action-name">Crossfader</span></li>
+                  <li class="action-row"><span class="action-name">Video Crossfader</span></li>
+                  <li class="action-row" data-search="deck 1 2 3 4 line volume channel fader upfader"><span class="action-name">Line Volume</span><span class="action-meta"><span class="range-tag">Deck 1 &ndash; 4</span></span></li>
+                  <li class="action-row" data-search="deck 1 2 3 4 external line volume"><span class="action-name">External Line Volume</span><span class="action-meta"><span class="range-tag">Deck 1 &ndash; 4</span></span></li>
+                  <li class="action-row" data-search="external mixer channel 1 2 3 4 5 6 line volume"><span class="action-name">External Mixer Ch Line Volume</span><span class="action-meta"><span class="range-tag">Ch 1 &ndash; 6</span></span></li>
+                  <li class="action-row"><span class="action-name">Crossfader Curve</span></li>
+                  <li class="action-row" data-related="echo reverb delay filter transition effect effects"><span class="action-name">Crossfader FX Select (Rotary)</span></li>
+                  <li class="action-row"><span class="action-name">Transition Duration (Rotary)</span></li>
+                  <li class="action-row"><span class="action-name">Filter FX Select (Rotary)</span></li>
+                  <li class="action-row"><span class="action-name">Filter Resonance</span></li>
+                  <li class="action-row"><span class="action-name">Main Volume</span></li>
+                  <li class="action-row"><span class="action-name">Booth Volume</span></li>
+                  <li class="action-row" data-search="headphones monitor volume"><span class="action-name">Monitor Volume</span></li>
+                  <li class="action-row" data-search="headphones monitor cue mix"><span class="action-name">Monitor Cue/Mix</span></li>
+                  <li class="action-row" data-search="headphones monitor select"><span class="action-name">Monitor Select</span></li>
+                  <li class="action-row" data-search="deck 1 2 3 4 assignment switch"><span class="action-name">Assignment Switch</span><span class="action-meta"><span class="range-tag">Deck 1 &ndash; 4</span></span></li>
+                  <li class="action-row" data-search="external mixer channel 1 2 3 4 5 6 assignment switch"><span class="action-name">External Ch Assignment Switch</span><span class="action-meta"><span class="range-tag">Ch 1 &ndash; 6</span></span></li>
+                  <li class="action-row"><span class="action-name">Select Video Transition (Rotary)</span></li>
+                </ul>
+              </div>
+            </details>
+
+            <details class="action-accordion">
+              <summary>
+                <span class="acc-title-wrap"><span class="acc-chevron" aria-hidden="true">&#9656;</span>Neural Mix Crossfaders</span>
+                <span class="acc-meta"><span class="path-crumb hidden"></span><span class="acc-count"></span></span>
+              </summary>
+              <div class="acc-body">
+                <ul class="action-grid">
+                  <li class="action-row" data-search="4ch drums bass harmonic vocals stems"><span class="action-name">4ch: Drums/Bass/Harmonic/Vocals</span></li>
+                  <li class="action-row" data-search="3ch drums harmonic vocals stems"><span class="action-name">3ch: Drums/Harmonic/Vocals</span></li>
+                  <li class="action-row" data-search="2ch instrumental acapella stems"><span class="action-name">2ch: Instrumental/Acappella</span></li>
+                </ul>
+              </div>
+            </details>
+          </div>
+        </section>
+
+        <!-- Section 6: Sampler, Looper, & Microphone -->
+        <section class="ref-section" id="sampler" data-category="sampler">
+          <h2>6. Target: <code>Sampler</code>, <code>Looper</code>, &amp; <code>Microphone</code></h2>
+
+          <div class="ref-subsection" data-control-type="button" data-path="Sampler / Looper / Mic → Button">
+            <h3>6A. Button Actions</h3>
+
+            <details class="action-accordion" open>
+              <summary>
+                <span class="acc-title-wrap"><span class="acc-chevron" aria-hidden="true">&#9656;</span>Sampler, Looper &amp; Microphone</span>
+                <span class="acc-meta"><span class="path-crumb hidden"></span><span class="acc-count"></span></span>
+              </summary>
+              <div class="acc-body">
+                <ul class="action-grid">
+                  <li class="action-row" data-search="left right sampler play sample 1 2 3 4 5 6 7 8"><span class="action-name">Left/Right Sampler: Play Sample</span><span class="action-meta"><span class="range-tag">1 &ndash; 8</span></span></li>
+                  <li class="action-row" data-search="play sample hold 1 2 3 4 5 6 7 8"><span class="action-name">Play Sample (Hold)</span><span class="action-meta"><span class="range-tag">1 &ndash; 8</span></span></li>
+                  <li class="action-row" data-search="stop sample 1 2 3 4 5 6 7 8"><span class="action-name">Stop Sample</span><span class="action-meta"><span class="range-tag">1 &ndash; 8</span></span></li>
+                  <li class="action-row" data-search="sample clear sequence recording 1 2 3 4 5 6 7 8"><span class="action-name">Sample Clear Sequence Recording</span><span class="action-meta"><span class="range-tag">1 &ndash; 8</span></span></li>
+                  <li class="action-row"><span class="action-name">Toggle Sequence Recording</span></li>
+                  <li class="action-row"><span class="action-name">Clear Sequence Recording</span></li>
+                  <li class="action-row"><span class="action-name">Toggle Sampler</span></li>
+                  <li class="action-row" data-search="looper track 1 2 3 4 5 6 7 8 trigger sample 1 2 3 4 5 6"><span class="action-name">Looper: Trigger Sample</span><span class="action-meta"><span class="range-tag">Trk 1&ndash;8 &middot; Smp 1&ndash;6</span></span></li>
+                  <li class="action-row"><span class="action-name">Toggle Looper</span></li>
+                  <li class="action-row" data-search="mic toggle microphone"><span class="action-name">Toggle Microphone</span></li>
+                  <li class="action-row" data-search="mic level"><span class="action-name">Level -/+</span></li>
+                  <li class="action-row" data-search="mic pitch"><span class="action-name">Pitch -/+</span></li>
+                  <li class="action-row" data-search="mic echo on off"><span class="action-name">Echo on-off</span></li>
+                  <li class="action-row" data-search="mic echo duration"><span class="action-name">Echo Duration -/+</span></li>
+                  <li class="action-row" data-search="mic record sample"><span class="action-name">Record Sample</span></li>
+                </ul>
+              </div>
+            </details>
+          </div>
+
+          <div class="ref-subsection" data-control-type="continuous" data-path="Sampler / Looper / Mic → Rotary / Fader">
+            <h3>6B. Fader / Knob &amp; Rotary Actions</h3>
+
+            <details class="action-accordion" open>
+              <summary>
+                <span class="acc-title-wrap"><span class="acc-chevron" aria-hidden="true">&#9656;</span>Sampler, Looper &amp; Microphone Levels</span>
+                <span class="acc-meta"><span class="path-crumb hidden"></span><span class="acc-count"></span></span>
+              </summary>
+              <div class="acc-body">
+                <ul class="action-grid">
+                  <li class="action-row" data-search="sampler volume"><span class="action-name">Sampler: Volume</span></li>
+                  <li class="action-row" data-search="left sampler sample 1 2 3 4 5 6 7 8 volume"><span class="action-name">Left Sampler: Sample Volume</span><span class="action-meta"><span class="range-tag">1 &ndash; 8</span></span></li>
+                  <li class="action-row" data-search="right sampler sample 1 2 3 4 5 6 7 8 volume"><span class="action-name">Right Sampler: Sample Volume</span><span class="action-meta"><span class="range-tag">1 &ndash; 8</span></span></li>
+                  <li class="action-row" data-search="looper volume"><span class="action-name">Looper: Volume</span></li>
+                  <li class="action-row" data-search="looper track 1 2 3 4 5 6 7 8 volume"><span class="action-name">Looper: Track Volume</span><span class="action-meta"><span class="range-tag">1 &ndash; 8</span></span></li>
+                  <li class="action-row" data-search="mic microphone level"><span class="action-name">Microphone: Level</span></li>
+                  <li class="action-row" data-search="mic microphone pitch"><span class="action-name">Microphone: Pitch</span></li>
+                  <li class="action-row" data-search="mic microphone echo duration"><span class="action-name">Microphone: Echo Duration</span></li>
+                </ul>
+              </div>
+            </details>
+          </div>
+        </section>
+
+        <!-- Section 7: MIDI Mapping Release Notes -->
+        <section class="ref-section" id="midi-release-notes" data-category="releases">
+          <h2>7. MIDI Mapping Release Notes</h2>
+          <p class="section-note">
+            MIDI-relevant additions, mapping commentary, and workflow notes by <code>djay Pro</code> version (newest updates on top, back to the current major release).
+          </p>
+          <p class="fine-note" style="margin: -10px 0 14px;">
+            Official Algoriddim release notes:
+            <a href="https://www.algoriddim.com/djay-pro-mac/releasenotes" target="_blank" rel="noopener noreferrer">macOS</a>
+            &middot;
+            <a href="https://www.algoriddim.com/djay-pro-windows/releasenotes" target="_blank" rel="noopener noreferrer">Windows</a>
+            &middot;
+            <a href="https://www.algoriddim.com/djay-ios/releasenotes" target="_blank" rel="noopener noreferrer">iOS / iPadOS</a>
+            &middot;
+            <a href="https://www.algoriddim.com/djay-android/releasenotes" target="_blank" rel="noopener noreferrer">Android</a>
+          </p>
+          <div class="release-block">
+            <div class="release-header">
+              <span class="release-version">djay Pro 6.0</span>
+              <span class="range-tag">Major Baseline &middot; Cross-Platform</span>
+            </div>
+            <ul class="info-list">
+              <li><strong><code>TrackSense</code> (Auto-Detected Sections &amp; Vocal Starts):</strong> Song structure detection (intro, verse, chorus, drop, vocal start, outro) pairs in MIDI mappings with <code>Jump to Previous Section</code> / <code>Jump to Next Section</code>, <code>Jump to First Section</code>, <code>Jump to Vocal Start</code> (and <code>and Play</code> / <code>and Pause</code> variants), and continuous <code>Scrub (Pre-Trigger Section)</code>&mdash;great for spare navigation buttons or a shifted browse encoder.</li>
+              <li><strong><code>Magic Cue Points</code> (<code>Toggle Magic Cue Points</code>):</strong> Automatically generates labeled cue points on tracks without manually saved cues. Because <code>djay Pro</code> sends <code>MIDI Out</code> LED feedback for populated cue slots, toggling Magic Cue Points lights cue pads immediately&mdash;if your mapping uses a Shift + Delete modifier layer on cue pads, be mindful not to wipe auto-generated cues accidentally while Shift is held.</li>
+              <li><strong><code>Phrase Sync</code>:</strong> Aligns playback to musical phrase boundaries alongside beat/tempo. Directly mappable via <code>Phrase Sync</code>, <code>Phrase Nudge Backward</code> / <code>Phrase Nudge Forward</code>, <code>Auto Loop (Phrase aligned)</code>, and <code>Toggle Phrase Meter</code>&mdash;useful on a shifted transport layer for tight phrase-aligned drops and loops.</li>
+              <li><strong><code>Pre-Triggering</code>:</strong> Schedules actions to fire cleanly on the next beat or phrase boundary instead of instantaneously: <code>Pre-Trigger Play / Pause</code>, <code>Pre-Trigger Cue 1..16</code>, <code>Auto Loop (Pre-Trigger)</code>, <code>Neural Mix Pre-Trigger ...</code>, and <code>Scrub (Pre-Trigger Section)</code>. Pairs naturally with a Shift modifier (<code>modifier1</code>&ndash;<code>modifier9</code>) so a single set of pads or transport buttons can trigger immediately normally or schedule cleanly on the next phrase when shifted.</li>
+              <li><strong><code>Modifiers &amp; Conditions</code>:</strong> Supports <code>modifier1</code>&ndash;<code>modifier9</code>, <code>Set Modifier</code> / <code>Set Modifier (Hold/Toggle)</code>, <code>Controller Shift Key</code>, and global conditions (<code>GlobalPadModeToReplaceWithNeuralMix == 0</code>, <code>GlobalReplaceShiftPlayWithSchedulePlayback == 0</code>). Any unused latching switch, spare button, or Shift key on your controller can drive a modifier to toggle between a standard layout and a secondary performance layer (e.g., Hot Cues vs. Neural Mix stems or Pre-Trigger actions) without extra hardware.</li>
+            </ul>
+          </div>
+        </section>
+
+        </div><!-- /#browse-sections -->
+
+        <div class="empty-state hidden" id="empty-state">
+          <p>No matching actions found for your current filter.</p>
+          <p class="fine-note">Searched for a <code>djay Pro</code> control and didn&rsquo;t find it? Let us know at <a href="mailto:hello@33revs.com?subject=djay%20Pro%20MIDI%20Reference%20Feedback">hello@33revs.com</a>.</p>
+          <button type="button" class="btn" id="empty-clear-btn">Clear filters</button>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <span>&copy; 2026 33revs</span>
+        <div class="footer-links">
+          <a href="../index.html">Home</a>
+          <a href="mailto:hello@33revs.com">hello@33revs.com</a>
+          <a href="https://github.com/33revs">github.com/33revs</a>
+        </div>
+      </div>
+      <p class="disclaimer">
+        Independent project &mdash; not affiliated with, endorsed by, or supported by Numark/inMusic, Algoriddim (djay Pro), Serato, or Apple. All product names are trademarks of their respective owners and are used strictly to describe compatibility.
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var searchInput = document.getElementById('action-search');
+      var targetPills = Array.prototype.slice.call(document.querySelectorAll('.pill[data-filter]'));
+      var typePills = Array.prototype.slice.call(document.querySelectorAll('.pill[data-type-filter]'));
+      var browseWrap = document.getElementById('browse-sections');
+      var resultsWrap = document.getElementById('search-results');
+      var sections = Array.prototype.slice.call(document.querySelectorAll('.ref-section'));
+      var accordions = Array.prototype.slice.call(document.querySelectorAll('details.action-accordion'));
+      var statusEl = document.getElementById('search-status');
+      var clearBtn = document.getElementById('clear-btn');
+      var toggleExpandBtn = document.getElementById('toggle-expand-btn');
+      var emptyState = document.getElementById('empty-state');
+      var emptyClearBtn = document.getElementById('empty-clear-btn');
+
+      var activeFilter = 'all';
+      var activeType = 'all';
+
+      // Set accordion badge counts
+      accordions.forEach(function (acc) {
+        var total = acc.querySelectorAll('li.action-row').length;
+        var countEl = acc.querySelector('.acc-count');
+        if (countEl) countEl.textContent = String(total);
+      });
+
+      var PHRASE_SYNONYMS = [
+        [/\bhot\s*cues?\b/g, 'cue'],
+        [/\bmaster\s+tempo\b/g, 'key lock'],
+        [/\bkeylock\b/g, 'key lock'],
+        [/\bstart\s+time\b/g, 'start delay'],
+        [/\bstop\s+time\b/g, 'stop delay'],
+        [/\bpre\s*-?\s*cue\b/g, 'monitor'],
+        [/\bchannel\s+faders?\b/g, 'line volume'],
+        [/\bupfaders?\b/g, 'line volume'],
+        [/\bspinbacks?\b/g, 'backspin']
+      ];
+
+      var WORD_SYNONYMS = {
+        hotcue: ['cue'],
+        hotcues: ['cue'],
+        cues: ['cue'],
+        stems: ['neural mix'],
+        stem: ['neural mix'],
+        pitch: ['tempo'],
+        effect: ['fx'],
+        effects: ['fx'],
+        xfader: ['crossfader'],
+        headphones: ['monitor'],
+        pfl: ['monitor'],
+        shift: ['modifier']
+      };
+
+      var FX_HINT_TERMS = ['echo', 'reverb', 'delay', 'flanger', 'phaser', 'gate', 'bitcrusher'];
+      var SCRATCH_HINT_TERMS = ['scratch', 'platter', 'vinyl', 'turntable'];
+
+      function normalize(str) {
+        return (str || '')
+          .toLowerCase()
+          .replace(/\s*\/\s*/g, '/')
+          .replace(/[\u2013\u2014\u2026()[\],.:]+/g, ' ')
+          .replace(/\s+/g, ' ')
+          .trim();
+      }
+
+      function tokenizeQuery(raw) {
+        var norm = normalize(raw);
+        if (!norm) return { tokens: [], rawTokens: [] };
+        var rawTokens = norm.split(' ').filter(Boolean);
+        var expanded = norm;
+        PHRASE_SYNONYMS.forEach(function (pair) {
+          expanded = expanded.replace(pair[0], pair[1]);
+        });
+        var tokens = expanded.split(' ').filter(Boolean);
+        return { tokens: tokens, rawTokens: rawTokens };
+      }
+
+      function tokenMatches(text, tok) {
+        if (!text) return false;
+        if (text.indexOf(tok) !== -1) return true;
+        var syns = WORD_SYNONYMS[tok];
+        if (syns) {
+          for (var i = 0; i < syns.length; i++) {
+            if (text.indexOf(syns[i]) !== -1) return true;
+          }
+        }
+        return false;
+      }
+
+      function allMatch(text, tokens) {
+        for (var i = 0; i < tokens.length; i++) {
+          if (!tokenMatches(text, tokens[i])) return false;
+        }
+        return true;
+      }
+
+      // Pre-index all action rows and Section 7 feature notes for instant 2-tier search
+      var searchIndex = [];
+      sections.forEach(function (sec) {
+        var category = sec.getAttribute('data-category');
+        var subsections = sec.querySelectorAll('.ref-subsection');
+        if (subsections.length > 0) {
+          Array.prototype.forEach.call(subsections, function (sub) {
+            var controlType = sub.getAttribute('data-control-type') || 'meta';
+            var subPath = sub.getAttribute('data-path') || '';
+            Array.prototype.forEach.call(sub.querySelectorAll('details.action-accordion'), function (acc) {
+              var titleEl = acc.querySelector('.acc-title-wrap');
+              var accTitle = titleEl ? titleEl.textContent.replace(/^\s*[\u25b8\u25be]\s*/, '').trim() : '';
+              var fullPath = accTitle ? subPath + ' \u2192 ' + accTitle : subPath;
+              Array.prototype.forEach.call(acc.querySelectorAll('li.action-row'), function (row) {
+                var nameEl = row.querySelector('.action-name');
+                var name = nameEl ? nameEl.textContent.trim() : row.textContent.trim();
+                var ranges = Array.prototype.map.call(row.querySelectorAll('.range-tag'), function (el) {
+                  return el.textContent.trim();
+                });
+                var drawerPills = Array.prototype.map.call(row.querySelectorAll('.size-pills li'), function (el) {
+                  return el.textContent.trim();
+                });
+                var drawerNoteEl = row.querySelector('.drawer-note');
+                var extraParts = [];
+                if (drawerPills.length > 0) extraParts.push(drawerPills.join(', '));
+                if (drawerNoteEl) extraParts.push(drawerNoteEl.textContent.trim());
+                var extraText = extraParts.join(' \u2014 ');
+                var dataSearch = row.getAttribute('data-search') || '';
+                var dataRelated = row.getAttribute('data-related') || '';
+                searchIndex.push({
+                  name: name,
+                  ranges: ranges,
+                  category: category,
+                  controlType: controlType,
+                  path: fullPath,
+                  directHaystack: normalize(name + ' ' + ranges.join(' ') + ' ' + drawerPills.join(' ') + ' ' + dataSearch),
+                  relatedHaystack: normalize(dataRelated),
+                  extraText: extraText,
+                  isNote: false
+                });
+              });
+            });
+          });
+        } else {
+          Array.prototype.forEach.call(sec.querySelectorAll('.info-list li'), function (li) {
+            var strong = li.querySelector('strong');
+            var name = strong ? strong.textContent.trim() : 'Feature Note';
+            var full = li.textContent.trim();
+            var body = strong && full.indexOf(name) === 0 ? full.slice(name.length).replace(/^:\s*/, '').trim() : full;
+            searchIndex.push({
+              name: name,
+              ranges: [],
+              category: category,
+              controlType: 'note',
+              path: 'MIDI Release Notes (6.0)',
+              directHaystack: normalize(name + ' ' + body),
+              relatedHaystack: '',
+              extraText: body,
+              isNote: true
+            });
+          });
+        }
+      });
+
+      function appendHighlighted(parent, text, terms) {
+        if (!terms || terms.length === 0) {
+          parent.appendChild(document.createTextNode(text));
+          return;
+        }
+        var escaped = terms
+          .filter(function (t) { return t.length >= 2; })
+          .map(function (t) { return t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); });
+        if (escaped.length === 0) {
+          parent.appendChild(document.createTextNode(text));
+          return;
+        }
+        var re = new RegExp('(' + escaped.join('|') + ')', 'gi');
+        var last = 0;
+        var m;
+        while ((m = re.exec(text)) !== null) {
+          if (m.index > last) {
+            parent.appendChild(document.createTextNode(text.slice(last, m.index)));
+          }
+          var mark = document.createElement('mark');
+          mark.className = 'hl';
+          mark.textContent = m[0];
+          parent.appendChild(mark);
+          last = m.index + m[0].length;
+        }
+        if (last < text.length) {
+          parent.appendChild(document.createTextNode(text.slice(last)));
+        }
+      }
+
+      function buildColumnsHeader() {
+        var hdr = document.createElement('div');
+        hdr.className = 'result-columns';
+        hdr.setAttribute('aria-hidden', 'true');
+        var left = document.createElement('span');
+        left.textContent = 'Action';
+        var right = document.createElement('span');
+        right.textContent = 'Target \u2192 Control Type \u2192 Menu';
+        hdr.appendChild(left);
+        hdr.appendChild(right);
+        return hdr;
+      }
+
+      function buildResultList(items, hlTerms, isRelated) {
+        var ul = document.createElement('ul');
+        ul.className = 'result-list';
+        items.forEach(function (item) {
+          var li = document.createElement('li');
+          li.className = 'result-row';
+
+          var main = document.createElement('div');
+          main.className = 'result-main';
+
+          var nameSpan = document.createElement('span');
+          nameSpan.className = 'action-name';
+          appendHighlighted(nameSpan, item.name, isRelated ? null : hlTerms);
+          main.appendChild(nameSpan);
+
+          item.ranges.forEach(function (r) {
+            var tag = document.createElement('span');
+            tag.className = 'range-tag';
+            tag.textContent = r;
+            main.appendChild(tag);
+          });
+
+          if (isRelated) {
+            var relTag = document.createElement('span');
+            relTag.className = 'match-tag related';
+            relTag.textContent = 'Related';
+            main.appendChild(relTag);
+          }
+
+          var pathSpan = document.createElement('span');
+          pathSpan.className = 'result-path';
+          pathSpan.textContent = item.path;
+
+          li.appendChild(main);
+          li.appendChild(pathSpan);
+
+          if (item.extraText && (item.isNote || !isRelated)) {
+            var extra = document.createElement('div');
+            extra.className = 'result-extra';
+            if (item.isNote) {
+              appendHighlighted(extra, item.extraText, hlTerms);
+            } else {
+              extra.textContent = item.extraText;
+            }
+            li.appendChild(extra);
+          }
+
+          ul.appendChild(li);
+        });
+        return ul;
+      }
+
+      function updateExpandBtnLabel() {
+        var visibleAccs = accordions.filter(function (a) {
+          return !a.classList.contains('hidden') && !a.closest('.ref-section.hidden') && !a.closest('.ref-subsection.hidden');
+        });
+        var anyClosed = visibleAccs.some(function (a) { return !a.open; });
+        toggleExpandBtn.textContent = anyClosed ? 'Expand All' : 'Collapse All';
+      }
+
+      function applyBrowseFilters() {
+        var visibleSections = 0;
+        sections.forEach(function (sec) {
+          var cat = sec.getAttribute('data-category');
+          var catMatch = activeFilter === 'all' || cat === activeFilter;
+          if (!catMatch) {
+            sec.classList.add('hidden');
+            return;
+          }
+          var subsections = sec.querySelectorAll('.ref-subsection');
+          var secHasVisible = false;
+          if (subsections.length > 0) {
+            Array.prototype.forEach.call(subsections, function (sub) {
+              var subType = sub.getAttribute('data-control-type');
+              var typeMatch = activeType === 'all' || subType === activeType;
+              sub.classList.toggle('hidden', !typeMatch);
+              if (typeMatch) secHasVisible = true;
+            });
+          } else {
+            secHasVisible = activeType === 'all';
+          }
+          sec.classList.toggle('hidden', !secHasVisible);
+          if (secHasVisible) visibleSections++;
+        });
+
+        var hasFilter = activeFilter !== 'all' || activeType !== 'all';
+        clearBtn.classList.toggle('hidden', !hasFilter);
+        emptyState.classList.toggle('hidden', visibleSections > 0);
+        statusEl.textContent = hasFilter
+          ? 'Showing ' + visibleSections + ' section' + (visibleSections === 1 ? '' : 's')
+          : 'Showing all ' + sections.length + ' sections';
+        updateExpandBtnLabel();
+      }
+
+      function renderSearchResults(rawQuery) {
+        var parsed = tokenizeQuery(rawQuery);
+        var tokens = parsed.tokens;
+        var hlTerms = Array.from(new Set(parsed.rawTokens.concat(tokens)));
+
+        var directHits = [];
+        var relatedHits = [];
+
+        searchIndex.forEach(function (item) {
+          if (activeFilter !== 'all' && item.category !== activeFilter) return;
+          if (activeType !== 'all' && item.controlType !== activeType) return;
+
+          if (allMatch(item.directHaystack, tokens)) {
+            directHits.push(item);
+          } else if (item.relatedHaystack && allMatch(normalize(item.directHaystack + ' ' + item.relatedHaystack), tokens)) {
+            relatedHits.push(item);
+          }
+        });
+
+        resultsWrap.textContent = '';
+
+        if (directHits.length > 0) {
+          var directPanel = document.createElement('div');
+          directPanel.className = 'search-panel';
+
+          var dHeader = document.createElement('div');
+          dHeader.className = 'search-panel-header';
+
+          var dTitle = document.createElement('span');
+          dTitle.className = 'search-panel-title';
+          dTitle.textContent = 'Direct Matches';
+
+          var dCount = document.createElement('span');
+          dCount.className = 'acc-count';
+          dCount.textContent = String(directHits.length);
+
+          dHeader.appendChild(dTitle);
+          dHeader.appendChild(dCount);
+          directPanel.appendChild(dHeader);
+          directPanel.appendChild(buildColumnsHeader());
+          directPanel.appendChild(buildResultList(directHits, hlTerms, false));
+          resultsWrap.appendChild(directPanel);
+        }
+
+        if (relatedHits.length > 0) {
+          var relPanel = document.createElement('div');
+          relPanel.className = 'search-panel related-panel';
+
+          var drawer = document.createElement('details');
+          drawer.className = 'related-drawer';
+          if (directHits.length === 0) drawer.open = true;
+
+          var summary = document.createElement('summary');
+          var titleWrap = document.createElement('span');
+          titleWrap.className = 'acc-title-wrap';
+          var chev = document.createElement('span');
+          chev.className = 'acc-chevron';
+          chev.setAttribute('aria-hidden', 'true');
+          chev.textContent = '\u25b8';
+          titleWrap.appendChild(chev);
+          titleWrap.appendChild(document.createTextNode('Related controls that may also help'));
+
+          var metaWrap = document.createElement('span');
+          metaWrap.className = 'acc-meta';
+          var relBadge = document.createElement('span');
+          relBadge.className = 'match-tag related';
+          relBadge.textContent = 'Related';
+          var rCount = document.createElement('span');
+          rCount.className = 'acc-count';
+          rCount.textContent = String(relatedHits.length);
+          metaWrap.appendChild(relBadge);
+          metaWrap.appendChild(rCount);
+
+          summary.appendChild(titleWrap);
+          summary.appendChild(metaWrap);
+          drawer.appendChild(summary);
+
+          var relBody = document.createElement('div');
+          relBody.className = 'related-body';
+
+          var hasFxTerm = parsed.rawTokens.some(function (t) {
+            return FX_HINT_TERMS.indexOf(t) !== -1;
+          });
+          var hasScratchTerm = parsed.rawTokens.some(function (t) {
+            return SCRATCH_HINT_TERMS.indexOf(t) !== -1;
+          });
+          if (hasFxTerm) {
+            var hint = document.createElement('p');
+            hint.className = 'search-hint';
+            hint.textContent = 'Tip: In djay Pro, individual effects like Echo or Reverb are loaded into FX 1\u20133 slots rather than dedicated per-effect buttons.';
+            relBody.appendChild(hint);
+          }
+          if (hasScratchTerm) {
+            var sHint = document.createElement('p');
+            sHint.className = 'search-hint';
+            sHint.textContent = 'Tip: In djay Pro, scratching is mapped via Jog Wheel Move + Jog Wheel Touch (tuned with Speed & Reaction sliders).';
+            relBody.appendChild(sHint);
+          }
+
+          relBody.appendChild(buildColumnsHeader());
+          relBody.appendChild(buildResultList(relatedHits, hlTerms, true));
+          drawer.appendChild(relBody);
+          relPanel.appendChild(drawer);
+          resultsWrap.appendChild(relPanel);
+        }
+
+        clearBtn.classList.remove('hidden');
+        var total = directHits.length + relatedHits.length;
+        emptyState.classList.toggle('hidden', total > 0);
+        resultsWrap.classList.toggle('hidden', total === 0);
+
+        if (directHits.length > 0 && relatedHits.length > 0) {
+          statusEl.textContent = directHits.length + ' direct \u00b7 ' + relatedHits.length + ' related';
+        } else if (directHits.length > 0) {
+          statusEl.textContent = directHits.length + ' direct match' + (directHits.length === 1 ? '' : 'es');
+        } else if (relatedHits.length > 0) {
+          statusEl.textContent = relatedHits.length + ' related (0 direct)';
+        } else {
+          statusEl.textContent = '0 matches';
+        }
+      }
+
+      function applyFilters() {
+        var raw = searchInput.value.trim();
+        var isSearching = raw.length > 0;
+        if (isSearching) {
+          browseWrap.classList.add('hidden');
+          toggleExpandBtn.classList.add('hidden');
+          renderSearchResults(raw);
+        } else {
+          resultsWrap.classList.add('hidden');
+          browseWrap.classList.remove('hidden');
+          toggleExpandBtn.classList.remove('hidden');
+          applyBrowseFilters();
+        }
+      }
+
+      function clearFilters() {
+        searchInput.value = '';
+        activeFilter = 'all';
+        activeType = 'all';
+        targetPills.forEach(function (p) {
+          p.classList.toggle('active', p.getAttribute('data-filter') === 'all');
+        });
+        typePills.forEach(function (p) {
+          p.classList.toggle('active', p.getAttribute('data-type-filter') === 'all');
+        });
+        applyFilters();
+      }
+
+      searchInput.addEventListener('input', applyFilters);
+      clearBtn.addEventListener('click', clearFilters);
+      emptyClearBtn.addEventListener('click', clearFilters);
+
+      targetPills.forEach(function (pill) {
+        pill.addEventListener('click', function () {
+          activeFilter = pill.getAttribute('data-filter');
+          targetPills.forEach(function (p) {
+            p.classList.toggle('active', p === pill);
+          });
+          applyFilters();
+        });
+      });
+
+      typePills.forEach(function (pill) {
+        pill.addEventListener('click', function () {
+          activeType = pill.getAttribute('data-type-filter');
+          typePills.forEach(function (p) {
+            p.classList.toggle('active', p === pill);
+          });
+          applyFilters();
+        });
+      });
+
+      toggleExpandBtn.addEventListener('click', function () {
+        var visibleAccs = accordions.filter(function (a) {
+          return !a.classList.contains('hidden') && !a.closest('.ref-section.hidden') && !a.closest('.ref-subsection.hidden');
+        });
+        var shouldOpen = visibleAccs.some(function (a) { return !a.open; });
+        visibleAccs.forEach(function (a) { a.open = shouldOpen; });
+        updateExpandBtnLabel();
+      });
+
+      accordions.forEach(function (a) {
+        a.addEventListener('toggle', updateExpandBtnLabel);
+      });
+
+      applyFilters();
+    })();
+  </script>
+</body>
+</html>
