@@ -33,8 +33,17 @@
           Captured directly from <code>djay Pro 6.0</code> (macOS) <strong>MIDI Configuration</strong> dropdowns. Search using everyday DJ terms&mdash;spacing, slashes, and common synonyms are handled automatically.
         </p>
         <p class="fine-note">
-          <strong>Note on Targets &amp; Platforms:</strong> <code>Deck 1</code>&ndash;<code>Deck 4</code> and <code>Selected Deck</code> share the same Deck action set; <code>General</code>, <code>Music Library</code>, <code>Mixer</code>, <code>Sampler</code>, <code>Looper</code>, and <code>Microphone</code> are global targets. Core MIDI targets, actions, and modifiers are shared across macOS, Windows, and iOS/iPadOS (minor release timing may vary&mdash;let us know at <a href="mailto:hello@33revs.com?subject=djay%20Pro%20MIDI%20Reference%20Platform%20Note">hello@33revs.com</a> if you spot a platform difference).
+          <strong>Note on Targets &amp; Platforms:</strong> <code>Deck 1</code>&ndash;<code>Deck 4</code> and <code>Selected Deck</code> share the same Deck action set; <code>General</code>, <code>Music Library</code>, <code>Mixer</code>, <code>Sampler</code>, <code>Looper</code>, and <code>Microphone</code> are global targets. Core MIDI targets, actions, and modifiers are shared across macOS, Windows, and iOS/iPadOS (minor release timing may vary&mdash;let us know at <a href="mailto:hello@33revs.com?subject=djay%20Pro%20MIDI%20Reference%20Platform%20Note">hello@33revs.com</a><button type="button" class="copy-email-btn" data-copy-email="hello@33revs.com" aria-label="Copy hello@33revs.com">Copy</button> if you spot a platform difference).
         </p>
+        <div class="midi-news-strip" id="midi-news-strip" role="region" aria-label="Latest MIDI news">
+          <div class="midi-news-main">
+            <span class="led-dot amber sm" aria-hidden="true"></span>
+            <span class="midi-news-kicker">MIDI News &middot; djay Pro 6.0</span>
+            <span class="midi-news-sep" aria-hidden="true">&middot;</span>
+            <span class="midi-news-text">TrackSense, Magic Cue Points, Phrase Sync, Pre-Triggering &amp; 9 Modifiers</span>
+          </div>
+          <button type="button" class="midi-news-cta" id="news-strip-btn">Read Release Notes &rarr;</button>
+        </div>
       </div>
     </section>
 
@@ -60,9 +69,14 @@
           <button type="button" class="pill" data-filter="general">General</button>
           <button type="button" class="pill" data-filter="mixer">Mixer</button>
           <button type="button" class="pill" data-filter="sampler">Sampler / Looper / Mic</button>
-          <button type="button" class="pill" data-filter="releases">MIDI Release Notes</button>
+          <span class="pill-divider" aria-hidden="true"></span>
+          <button type="button" class="pill news-pill" data-filter="releases">
+            <span class="led-dot amber sm" aria-hidden="true"></span>
+            <span>MIDI Release Notes</span>
+            <span class="pill-ver">6.0</span>
+          </button>
         </div>
-        <div class="filter-secondary">
+        <div class="filter-secondary" id="filter-secondary">
           <div class="type-filter-group" role="group" aria-label="Filter by control type">
             <span class="filter-label">Type</span>
             <button type="button" class="pill type-pill active" data-type-filter="all">All Types</button>
@@ -1095,7 +1109,10 @@
 
         <!-- Section 7: MIDI Mapping Release Notes -->
         <section class="ref-section" id="midi-release-notes" data-category="releases">
-          <h2>7. MIDI Mapping Release Notes</h2>
+          <div class="ref-section-head">
+            <h2>MIDI Mapping Release Notes</h2>
+            <button type="button" class="back-link-btn hidden" id="back-to-actions-btn">&larr; Back to all actions</button>
+          </div>
           <p class="section-note">
             MIDI-relevant additions, mapping commentary, and workflow notes by <code>djay Pro</code> version (newest updates on top, back to the current major release).
           </p>
@@ -1128,7 +1145,7 @@
 
         <div class="empty-state hidden" id="empty-state">
           <p>No matching actions found for your current filter.</p>
-          <p class="fine-note">Searched for a <code>djay Pro</code> control and didn&rsquo;t find it? Let us know at <a href="mailto:hello@33revs.com?subject=djay%20Pro%20MIDI%20Reference%20Feedback">hello@33revs.com</a>.</p>
+          <p class="fine-note">Searched for a <code>djay Pro</code> control and didn&rsquo;t find it? Let us know at <a href="mailto:hello@33revs.com?subject=djay%20Pro%20MIDI%20Reference%20Feedback">hello@33revs.com</a><button type="button" class="copy-email-btn" data-copy-email="hello@33revs.com" aria-label="Copy hello@33revs.com">Copy</button>.</p>
           <button type="button" class="btn" id="empty-clear-btn">Clear filters</button>
         </div>
 
@@ -1142,7 +1159,7 @@
         <span>&copy; 2026 33revs</span>
         <div class="footer-links">
           <a href="../index.html">Home</a>
-          <a href="mailto:hello@33revs.com">hello@33revs.com</a>
+          <span class="footer-email-wrap" style="display:inline-flex;align-items:center;"><a href="mailto:hello@33revs.com">hello@33revs.com</a><button type="button" class="copy-email-btn" data-copy-email="hello@33revs.com" aria-label="Copy hello@33revs.com">Copy</button></span>
           <a href="https://github.com/33revs">github.com/33revs</a>
         </div>
       </div>
@@ -1166,6 +1183,10 @@
       var toggleExpandBtn = document.getElementById('toggle-expand-btn');
       var emptyState = document.getElementById('empty-state');
       var emptyClearBtn = document.getElementById('empty-clear-btn');
+      var newsStripBtn = document.getElementById('news-strip-btn');
+      var backToActionsBtn = document.getElementById('back-to-actions-btn');
+      var filterSecondary = document.getElementById('filter-secondary');
+      var toolbarEl = document.querySelector('.toolbar');
 
       var activeFilter = 'all';
       var activeType = 'all';
@@ -1442,9 +1463,13 @@
         var hasFilter = activeFilter !== 'all' || activeType !== 'all';
         clearBtn.classList.toggle('hidden', !hasFilter);
         emptyState.classList.toggle('hidden', visibleSections > 0);
-        statusEl.textContent = hasFilter
-          ? 'Showing ' + visibleSections + ' section' + (visibleSections === 1 ? '' : 's')
-          : 'Showing all ' + sections.length + ' sections';
+        if (activeFilter === 'releases' && visibleSections > 0) {
+          statusEl.textContent = 'Viewing MIDI Release Notes \u00b7 djay Pro 6.0';
+        } else {
+          statusEl.textContent = hasFilter
+            ? 'Showing ' + visibleSections + ' section' + (visibleSections === 1 ? '' : 's')
+            : 'Showing all ' + sections.length + ' sections';
+        }
         updateExpandBtnLabel();
       }
 
@@ -1570,6 +1595,35 @@
         }
       }
 
+      function syncReleaseNotesUI(isSearching) {
+        var isReleasesView = !isSearching && activeFilter === 'releases';
+        if (newsStripBtn) {
+          newsStripBtn.classList.toggle('is-back', isReleasesView);
+          newsStripBtn.textContent = isReleasesView
+            ? '\u2190 Back to Action Reference'
+            : 'Read Release Notes \u2192';
+        }
+        if (backToActionsBtn) {
+          backToActionsBtn.classList.toggle('hidden', !isReleasesView);
+        }
+        if (filterSecondary) {
+          filterSecondary.classList.toggle('hidden', isReleasesView);
+        }
+      }
+
+      function setActiveTarget(filterValue) {
+        activeFilter = filterValue;
+        targetPills.forEach(function (p) {
+          p.classList.toggle('active', p.getAttribute('data-filter') === filterValue);
+        });
+        if (filterValue === 'releases') {
+          activeType = 'all';
+          typePills.forEach(function (p) {
+            p.classList.toggle('active', p.getAttribute('data-type-filter') === 'all');
+          });
+        }
+      }
+
       function applyFilters() {
         var raw = searchInput.value.trim();
         var isSearching = raw.length > 0;
@@ -1583,15 +1637,13 @@
           toggleExpandBtn.classList.remove('hidden');
           applyBrowseFilters();
         }
+        syncReleaseNotesUI(isSearching);
       }
 
       function clearFilters() {
         searchInput.value = '';
-        activeFilter = 'all';
         activeType = 'all';
-        targetPills.forEach(function (p) {
-          p.classList.toggle('active', p.getAttribute('data-filter') === 'all');
-        });
+        setActiveTarget('all');
         typePills.forEach(function (p) {
           p.classList.toggle('active', p.getAttribute('data-type-filter') === 'all');
         });
@@ -1602,12 +1654,35 @@
       clearBtn.addEventListener('click', clearFilters);
       emptyClearBtn.addEventListener('click', clearFilters);
 
+      if (newsStripBtn) {
+        newsStripBtn.addEventListener('click', function () {
+          if (activeFilter === 'releases' && !searchInput.value.trim()) {
+            setActiveTarget('all');
+            applyFilters();
+          } else {
+            searchInput.value = '';
+            setActiveTarget('releases');
+            applyFilters();
+            if (toolbarEl) {
+              var rect = toolbarEl.getBoundingClientRect();
+              if (rect.top < 0 || rect.top > window.innerHeight * 0.55) {
+                toolbarEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+              }
+            }
+          }
+        });
+      }
+
+      if (backToActionsBtn) {
+        backToActionsBtn.addEventListener('click', function () {
+          setActiveTarget('all');
+          applyFilters();
+        });
+      }
+
       targetPills.forEach(function (pill) {
         pill.addEventListener('click', function () {
-          activeFilter = pill.getAttribute('data-filter');
-          targetPills.forEach(function (p) {
-            p.classList.toggle('active', p === pill);
-          });
+          setActiveTarget(pill.getAttribute('data-filter'));
           applyFilters();
         });
       });
@@ -1634,6 +1709,52 @@
       accordions.forEach(function (a) {
         a.addEventListener('toggle', updateExpandBtnLabel);
       });
+
+      // 1-click copy email buttons
+      function copyTextFallback(text) {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.top = '-9999px';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); } catch (_) {}
+        document.body.removeChild(ta);
+      }
+
+      var copyTimers = new WeakMap();
+      Array.prototype.forEach.call(document.querySelectorAll('.copy-email-btn'), function (btn) {
+        btn.addEventListener('click', function () {
+          var email = btn.getAttribute('data-copy-email') || 'hello@33revs.com';
+          var done = function () {
+            var prev = copyTimers.get(btn);
+            if (prev) clearTimeout(prev);
+            btn.textContent = 'Copied \u2713';
+            btn.classList.add('is-copied');
+            var t = setTimeout(function () {
+              btn.textContent = 'Copy';
+              btn.classList.remove('is-copied');
+              copyTimers.delete(btn);
+            }, 1800);
+            copyTimers.set(btn, t);
+          };
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(email).then(done, function () {
+              copyTextFallback(email);
+              done();
+            });
+          } else {
+            copyTextFallback(email);
+            done();
+          }
+        });
+      });
+
+      if (window.location.hash === '#midi-release-notes') {
+        setActiveTarget('releases');
+      }
 
       applyFilters();
     })();
